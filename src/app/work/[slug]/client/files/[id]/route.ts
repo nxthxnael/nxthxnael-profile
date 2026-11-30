@@ -51,9 +51,14 @@ export async function GET(
   }
   if (!file?.storage_path) return back("file_unavailable");
 
-  const { data: signed } = await supabase.storage
+  const { data: signed, error: signError } = await supabase.storage
     .from("client-files")
     .createSignedUrl(file.storage_path, 60);
+  // A listed file that storage can't sign is a fault to look into, not a missing file.
+  if (signError) {
+    console.error("Client file signing failed", { slug, id, error: signError });
+    return back("unavailable");
+  }
   if (!signed?.signedUrl) return back("file_unavailable");
 
   return NextResponse.redirect(signed.signedUrl, 303);

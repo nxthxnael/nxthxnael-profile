@@ -10,6 +10,7 @@ let user: unknown = { id: "u1" };
 let userError: unknown = null;
 let row: unknown = { storage_path: "client-proj/handover.pdf" };
 let rowError: unknown = null;
+let signing: { data: unknown; error: unknown } | null = null;
 const queried: string[] = [];
 const signed: { path: string; expiresIn: number }[] = [];
 
@@ -39,6 +40,7 @@ mock.module("@/lib/supabase", {
         from: () => ({
           createSignedUrl: async (path: string, expiresIn: number) => {
             signed.push({ path, expiresIn });
+            if (signing) return signing;
             return { data: { signedUrl: `https://abc.supabase.co/sign/${path}?token=t` } };
           },
         }),
@@ -60,6 +62,7 @@ beforeEach(() => {
   userError = null;
   row = { storage_path: "client-proj/handover.pdf" };
   rowError = null;
+  signing = null;
   queried.length = 0;
   signed.length = 0;
 });
@@ -140,6 +143,27 @@ test("an id that isn't a uuid is just a missing file", async () => {
   row = null;
   rowError = { code: "22P02", message: "invalid input syntax for type uuid" };
   const response = await open("client-proj", "not-a-uuid");
+  assert.equal(
+    response.headers.get("location"),
+    "https://nxthxnael.dev/work/client-proj/client?error=file_unavailable",
+  );
+});
+
+test("a storage signing failure reads as unavailable and is logged", async () => {
+  const logged = mock.method(console, "error", () => {});
+  signing = { data: null, error: { name: "StorageApiError", message: "upstream timeout" } };
+  const response = await open();
+  assert.equal(
+    response.headers.get("location"),
+    "https://nxthxnael.dev/work/client-proj/client?error=unavailable",
+  );
+  assert.equal(logged.mock.callCount(), 1);
+  mock.restoreAll();
+});
+
+test("signing that returns no link without an error is a missing file", async () => {
+  signing = { data: null, error: null };
+  const response = await open();
   assert.equal(
     response.headers.get("location"),
     "https://nxthxnael.dev/work/client-proj/client?error=file_unavailable",
