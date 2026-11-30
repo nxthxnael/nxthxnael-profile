@@ -118,6 +118,11 @@ export default function AboutPage() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {cert.issuer} · {cert.dateEarned}
                 </p>
+                {cert.credentialId ? (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Credential ID: {cert.credentialId}
+                  </p>
+                ) : null}
                 {cert.verifyUrl ? (
                   <a
                     href={cert.verifyUrl}

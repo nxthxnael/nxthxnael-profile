@@ -7,6 +7,8 @@ export type Project = {
   year?: string;
   role?: string;
   overview?: string[];
+  /** Short, concrete results, for showing alongside the project overview. */
+  highlights?: string[];
   repoUrl?: string;
   liveUrl?: string;
   /** Shows a client sign-in on the project page; access is set in Supabase. */
@@ -21,7 +23,14 @@ export const projects: Project[] = [
       "A mobile-first business platform for Kenyan and East African small traders: POS, inventory, WhatsApp invoicing, M-Pesa and an AI assistant.",
     tags: ["React Native", "Node.js", "TypeScript", "PostgreSQL", "LLM"],
     featured: true,
+    year: "2026",
     role: "Developer (team project)",
+    highlights: [
+      "GITEX 2026 contender",
+      "Mobile app across 12+ screens with its full backend integration",
+      "REST API design, authentication and data delivery",
+      "LLM agent orchestration",
+    ],
     overview: [
       "Small traders juggle sales, stock, invoices and cash flow on unreliable connectivity. BizSawa (also built as FinAI) is a mobile-first platform for Kenyan and East African MSMEs that brings point of sale, inventory, invoicing delivered over WhatsApp, expenses and M-Pesa payments into one offline-first workspace. It was a GITEX 2026 contender.",
       "Built as a team project. My part: the mobile app across 12+ screens with its backend integration layer (REST API design, authentication, data delivery) and LLM agent orchestration, plus integration tests for the API layer that caught edge-case failures before production.",
@@ -37,6 +46,11 @@ export const projects: Project[] = [
     tags: ["React Native", "Expo", "TypeScript", "Node.js", "PostgreSQL"],
     featured: true,
     role: "Full-stack developer",
+    highlights: [
+      "Type-safe Drizzle schema across 4 relational data models",
+      "40% fewer runtime errors through strict TypeScript and code review",
+      "Authenticated REST APIs behind a reusable component architecture",
+    ],
     overview: [
       "A full-stack, cross-platform e-commerce app. The client is React Native with Expo (Expo Router, Gluestack UI, TanStack Query, Zustand). The backend is a Node.js and Express REST API in TypeScript on PostgreSQL, using Drizzle ORM and zod for validation.",
       "I designed and built it end to end: a reusable component architecture on the client, a type-safe Drizzle schema across 4 relational data models, and authenticated REST APIs. Strict TypeScript and structured code review reduced runtime errors by 40%, and I tuned SQL queries and data-model relationships for performance and scalability.",
@@ -64,7 +78,13 @@ export const projects: Project[] = [
     summary:
       "My final year project: a browser tool with an end-to-end data pipeline, from input ingestion to LLM-assisted structured output and export.",
     tags: ["TypeScript", "React", "Chrome Extensions", "LLM APIs", "Node.js"],
+    year: "2026",
     role: "Developer (final year project)",
+    highlights: [
+      "Pipeline from input ingestion to API integration, structured output parsing and export",
+      "React UI on the Chrome Extensions API with LLM integration",
+      "Documented decisions and edge cases for handoff to other contributors",
+    ],
     overview: [
       "My final year project: a browser tool built around a data pipeline that runs input ingestion, API integration and structured output parsing, then exports the result.",
       "I built it full stack, with a React UI layer, the Chrome Extensions API, LLM API integration and a Node.js data pipeline. I documented edge cases, technical decisions and integration patterns along the way so the project could be handed off to other contributors.",
@@ -76,7 +96,13 @@ export const projects: Project[] = [
     summary:
       "A Flutter learning app with REST API integration and SQL-backed offline sync.",
     tags: ["Flutter", "Dart", "REST APIs", "SQL"],
+    year: "2026",
     role: "Mobile developer",
+    highlights: [
+      "12 reusable UI components, reviewed across 6+ sprints with 100% PR coverage",
+      "REST API integration with auth flows, error boundaries and loading states",
+      "Offline sync with local caching",
+    ],
     overview: [
       "A mobile learning application built with Flutter and Dart that integrates REST APIs and keeps working offline.",
       "It manages around 56 discrete data points with 75% offline persistence, using resilient API sync and local caching. That gave me practical experience with data-reliability patterns applicable to field-facing digital finance tools.",
