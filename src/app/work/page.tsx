@@ -21,7 +21,7 @@ export default function WorkPage() {
       />
 
       <section className="px-6 py-16">
-        <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-3">
           {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
