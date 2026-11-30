@@ -11,13 +11,13 @@ const proof = [
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[70dvh] flex-col items-center justify-center overflow-hidden bg-grid bg-glow px-6 py-16">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+    <section className="relative flex min-h-[70dvh] flex-col items-center justify-center overflow-hidden bg-grid bg-glow px-6 py-16 short:pb-16 short:pt-10">
+      <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center short:gap-4">
         <span className="motion-safe:animate-fade-up rounded-full border border-border bg-card px-4 py-1 text-xs font-medium text-muted-foreground">
           Hi, I&apos;m nxthxnael
         </span>
 
-        <h1 className="motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] text-glow-gradient text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
+        <h1 className="motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] text-glow-gradient text-balance text-4xl font-semibold tracking-tight short:text-3xl sm:text-6xl sm:short:text-5xl">
           I build products, design experiences, and ship businesses.
         </h1>
 
@@ -26,7 +26,7 @@ export function Hero() {
           something people actually use.
         </p>
 
-        <div className="motion-safe:animate-fade-up motion-safe:[animation-delay:240ms] mt-2 flex flex-col gap-3 sm:flex-row">
+        <div className="motion-safe:animate-fade-up motion-safe:[animation-delay:240ms] mt-2 flex flex-wrap justify-center gap-3">
           <Link
             href="/work"
             className="rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"

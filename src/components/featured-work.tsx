@@ -6,7 +6,7 @@ export function FeaturedWork() {
   const featured = getFeaturedProjects();
 
   return (
-    <section id="selected-work" className="scroll-mt-16 border-t border-border px-6 pb-20 pt-12">
+    <section id="selected-work" className="scroll-mt-16 border-t border-border px-6 pb-20 pt-12 short:pt-8">
       <div className="mx-auto max-w-5xl">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
@@ -20,7 +20,7 @@ export function FeaturedWork() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-3">
+        <div className="mt-8 grid gap-5 short:mt-6 sm:grid-cols-3">
           {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}

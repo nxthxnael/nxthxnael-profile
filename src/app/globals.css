@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
+/* Laptop and phone screens too short for the full hero spacing. */
+@custom-variant short (@media (max-height: 800px));
 
 :root {
   --background: #f7f7fb;
