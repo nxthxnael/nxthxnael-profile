@@ -17,6 +17,7 @@ type NavItem = { href: string; label: string };
 export function ServicesNavDropdown({ pageLinks = [] }: { pageLinks?: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -31,7 +32,11 @@ export function ServicesNavDropdown({ pageLinks = [] }: { pageLinks?: NavItem[] 
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        // Hand focus back to the button so keyboard users keep their place.
+        triggerRef.current?.focus();
+      }
     }
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -48,6 +53,7 @@ export function ServicesNavDropdown({ pageLinks = [] }: { pageLinks?: NavItem[] 
       className="relative shrink-0 text-xs text-muted-foreground sm:text-sm"
     >
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
