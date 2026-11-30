@@ -3,6 +3,8 @@ export type Project = {
   title: string;
   summary: string;
   tags: string[];
+  /** What was built; picks the icon on the project card. */
+  kind: "mobile" | "web" | "extension";
   featured?: boolean;
   year?: string;
   role?: string;
@@ -18,6 +20,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "bizsawa-finai",
+    kind: "mobile",
     title: "BizSawa / FinAI",
     summary:
       "A mobile-first business platform for Kenyan and East African small traders: POS, inventory, WhatsApp invoicing, M-Pesa and an AI assistant.",
@@ -40,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     slug: "full-stack-ecommerce-app",
+    kind: "mobile",
     title: "Full-Stack E-Commerce App",
     summary:
       "A cross-platform e-commerce app: React Native and Expo on the client, a type-safe Node.js and PostgreSQL REST API behind it.",
@@ -59,6 +63,7 @@ export const projects: Project[] = [
   },
   {
     slug: "qrix",
+    kind: "web",
     title: "QRix",
     summary:
       "A fast, minimal QR code generator in plain HTML, CSS and JavaScript, with custom colors and PNG or SVG export.",
@@ -74,6 +79,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ui-agent-chrome-extension",
+    kind: "extension",
     title: "UI Agent Chrome Extension",
     summary:
       "My final year project: a browser tool with an end-to-end data pipeline, from input ingestion to LLM-assisted structured output and export.",
@@ -92,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mobile-learning-platform",
+    kind: "mobile",
     title: "Mobile Learning Platform",
     summary:
       "A Flutter learning app with REST API integration and SQL-backed offline sync.",
@@ -110,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     slug: "notely-mui",
+    kind: "web",
     title: "Notely",
     summary:
       "A full-stack note-taking platform with Material UI themes, a real-time Markdown editor and JWT authentication.",
@@ -123,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: "blogit-platform",
+    kind: "web",
     title: "BlogIt Platform",
     summary:
       "A blogging platform where users create accounts, write and manage posts, and keep a personal profile.",
@@ -139,6 +148,15 @@ export const projects: Project[] = [
 
 export function getFeaturedProjects(limit = 3): Project[] {
   return projects.filter((project) => project.featured).slice(0, limit);
+}
+
+/** The project after this one in work-page order (featured first, then the rest), wrapping round. */
+export function getNextProject(project: Project): Project {
+  const order = [
+    ...projects.filter((item) => item.featured),
+    ...projects.filter((item) => !item.featured),
+  ];
+  return order[(order.indexOf(project) + 1) % order.length];
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {

@@ -22,7 +22,7 @@ export default function AboutPage() {
           <div className="flex flex-col items-start gap-6 sm:flex-row">
             <div
               aria-hidden
-              className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-2xl font-semibold text-accent-foreground"
+              className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-2xl font-semibold text-white"
               style={{
                 background: "linear-gradient(135deg, #4338ca, #0f172a)",
               }}

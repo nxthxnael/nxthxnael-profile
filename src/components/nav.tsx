@@ -19,7 +19,7 @@ export function Nav() {
         >
           nxthxnael
         </Link>
-        <nav className="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto text-xs text-muted-foreground sm:gap-6 sm:text-sm">
+        <nav className="hidden min-w-0 flex-1 items-center gap-6 text-sm text-muted-foreground sm:flex">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -30,7 +30,8 @@ export function Nav() {
             </Link>
           ))}
         </nav>
-        <ServicesNavDropdown />
+        <div className="flex-1 sm:hidden" />
+        <ServicesNavDropdown pageLinks={links} />
         <div className="flex shrink-0 items-center gap-3">
           <ThemeToggle />
         </div>
