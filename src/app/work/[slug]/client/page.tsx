@@ -231,8 +231,8 @@ async function ClientArea({
             <li key={resource.id}>
               <a
                 href={resource.href}
-                target="_blank"
-                rel="noreferrer"
+                // Files download in place; a new tab would be left empty behind them.
+                {...(resource.kind === "link" && { target: "_blank", rel: "noreferrer" })}
                 className={`group flex min-h-14 items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted focus-visible:bg-muted ${focusRing} focus-visible:ring-inset`}
               >
                 <ResourceIcon kind={resource.kind} />
