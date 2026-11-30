@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LockIcon } from "@/components/lock-icon";
-import { getProjectBySlug, projects } from "@/content/projects";
+import { getNextProject, getProjectBySlug, projects } from "@/content/projects";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -35,7 +35,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const meta = [project.year, project.role].filter(Boolean).join(" · ");
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const next = getNextProject(project);
 
   return (
     <>

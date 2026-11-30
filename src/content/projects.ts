@@ -150,6 +150,15 @@ export function getFeaturedProjects(limit = 3): Project[] {
   return projects.filter((project) => project.featured).slice(0, limit);
 }
 
+/** The project after this one in work-page order (featured first, then the rest), wrapping round. */
+export function getNextProject(project: Project): Project {
+  const order = [
+    ...projects.filter((item) => item.featured),
+    ...projects.filter((item) => !item.featured),
+  ];
+  return order[(order.indexOf(project) + 1) % order.length];
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
