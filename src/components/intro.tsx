@@ -13,6 +13,10 @@ export function Intro() {
           can take something from a rough idea to a shipped product without
           losing the thread between them.
         </p>
+        <p className="text-sm text-muted-foreground sm:text-base">
+          Right now I&apos;m an IT Intern on NCBA Group&apos;s SAP Developer
+          &amp; Support team, and I take on web and mobile builds alongside it.
+        </p>
         <Link
           href="/about"
           className="text-sm font-medium text-accent transition-opacity hover:opacity-80"
