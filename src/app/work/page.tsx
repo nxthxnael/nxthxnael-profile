@@ -9,6 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
+  const featured = projects.filter((project) => project.featured);
+  const more = projects.filter((project) => !project.featured);
+
   return (
     <>
       <PageHeader
@@ -19,10 +22,23 @@ export default function WorkPage() {
 
       <section className="px-6 py-16">
         <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+          {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
+
+        {more.length > 0 ? (
+          <div className="mx-auto mt-16 max-w-5xl">
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+              More projects
+            </h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {more.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </div>
+        ) : null}
       </section>
     </>
   );
