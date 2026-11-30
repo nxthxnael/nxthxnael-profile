@@ -8,7 +8,13 @@ const items = [
   { href: "/support", label: "Support Me" },
 ];
 
-export function ServicesNavDropdown() {
+type NavItem = { href: string; label: string };
+
+/**
+ * Services menu on wider screens. Below `sm` it also carries the main links
+ * (`pageLinks`) as a single "Menu", since they don't fit inline on a phone.
+ */
+export function ServicesNavDropdown({ pageLinks = [] }: { pageLinks?: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -49,7 +55,7 @@ export function ServicesNavDropdown() {
         className="flex shrink-0 items-center gap-1 transition-colors hover:text-foreground"
       >
         <span className="hidden sm:inline">Services &amp; Payments</span>
-        <span className="sm:hidden">Services</span>
+        <span className="sm:hidden">Menu</span>
         <ChevronIcon
           className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`}
         />
@@ -58,15 +64,29 @@ export function ServicesNavDropdown() {
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-xl border border-border bg-card py-1 shadow-lg"
+          className="absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-xl border border-border bg-card py-1 shadow-lg"
         >
+          {pageLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2.5 text-sm text-card-foreground transition-colors hover:bg-muted sm:hidden"
+            >
+              {item.label}
+            </Link>
+          ))}
+          {pageLinks.length > 0 ? (
+            <div role="separator" className="my-1 border-t border-border sm:hidden" />
+          ) : null}
           {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               role="menuitem"
               onClick={() => setOpen(false)}
-              className="block px-4 py-2 text-sm text-card-foreground transition-colors hover:bg-muted"
+              className="block px-4 py-2.5 text-sm text-card-foreground transition-colors hover:bg-muted sm:py-2"
             >
               {item.label}
             </Link>
