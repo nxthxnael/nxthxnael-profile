@@ -9,7 +9,7 @@ export type Project = {
   year?: string;
   role?: string;
   overview?: string[];
-  /** Short, concrete results, shown as a list on the project page. */
+  /** Short, concrete results, for showing alongside the project overview. */
   highlights?: string[];
   repoUrl?: string;
   liveUrl?: string;
