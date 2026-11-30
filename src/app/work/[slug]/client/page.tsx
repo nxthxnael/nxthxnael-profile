@@ -200,7 +200,9 @@ async function ClientArea({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3 text-sm">
-        <span className="min-w-0 truncate text-muted-foreground">{user?.email}</span>
+        <span title={user?.email} className="min-w-0 truncate text-muted-foreground">
+          {user?.email}
+        </span>
         <form action={signOut.bind(null, slug)} className="shrink-0">
           <button
             type="submit"
