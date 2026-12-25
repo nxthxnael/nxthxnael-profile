@@ -16,7 +16,7 @@ const person = {
   name: "Nathanael Mutua",
   alternateName: "nxthxnael",
   url: SITE_ORIGIN,
-  image: `${SITE_ORIGIN}/opengraph-image`,
+  image: `${SITE_ORIGIN}/opengraph-image.png`,
   jobTitle: "Software Engineer",
   email: `mailto:${contactEmail}`,
   address: {
