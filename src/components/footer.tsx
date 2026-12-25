@@ -13,6 +13,9 @@ export function Footer() {
           <Link href="/terms" className="transition-colors hover:text-foreground">
             Terms
           </Link>
+          <Link href="/privacy" className="transition-colors hover:text-foreground">
+            Privacy
+          </Link>
           {socials.map((social) => (
             <a
               key={social.href}

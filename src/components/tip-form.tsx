@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { tipPresetAmounts } from "@/content/services";
 
@@ -70,8 +71,16 @@ export function TipForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@example.com"
+          aria-describedby="tip-email-hint"
           className="rounded-lg border border-border bg-card px-3 py-2 text-sm text-card-foreground outline-none focus:border-accent"
         />
+        <p id="tip-email-hint" className="text-xs text-muted-foreground">
+          Paystack uses this for your payment record and receipt. See the{" "}
+          <Link href="/privacy" className="text-accent hover:underline">
+            privacy notice
+          </Link>
+          .
+        </p>
       </div>
 
       <button
