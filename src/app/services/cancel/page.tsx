@@ -14,6 +14,7 @@ const errorMessages: Record<string, string> = {
   invalid_amount: "Please enter a valid amount.",
   invalid_email: "Please enter a valid email address.",
   terms_required: "Please agree to the terms before checking out.",
+  terms_changed: "The terms changed since you opened the page. Please review them and check out again.",
   invalid_request: "That request wasn't valid.",
   rate_limited: "Too many attempts — please wait a minute and try again.",
 };

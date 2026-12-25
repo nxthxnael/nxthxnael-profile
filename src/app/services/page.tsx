@@ -8,6 +8,7 @@ import {
   getPackageById,
   type ServicePackage,
 } from "@/content/services";
+import { termsVersion } from "@/content/terms";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -136,6 +137,7 @@ function PackageCard({ pkg }: { pkg: ServicePackage }) {
         >
           <input type="hidden" name="kind" value="package" />
           <input type="hidden" name="packageId" value={pkg.id} />
+          <input type="hidden" name="termsVersion" value={termsVersion} />
           <input
             type="email"
             name="email"

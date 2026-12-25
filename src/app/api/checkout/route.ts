@@ -85,6 +85,13 @@ export async function POST(request: NextRequest) {
         { status: 303 },
       );
     }
+    // A page opened before a terms update must not record acceptance of terms it never showed.
+    if (formData.get("termsVersion") !== termsVersion) {
+      return NextResponse.redirect(
+        `${origin}/services/cancel?error=terms_changed`,
+        { status: 303 },
+      );
+    }
     if (pkg.billing === "monthly") {
       plan = pkg.planEnvKey ? process.env[pkg.planEnvKey] : undefined;
       // Without a plan code this would be a one-off charge, not a subscription.

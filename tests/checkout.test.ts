@@ -37,7 +37,12 @@ function checkout(fields: Record<string, string>) {
   return POST(
     new NextRequest("http://localhost/api/checkout", {
       method: "POST",
-      body: new URLSearchParams({ kind: "package", email: "buyer@example.com", ...fields }),
+      body: new URLSearchParams({
+        kind: "package",
+        email: "buyer@example.com",
+        termsVersion,
+        ...fields,
+      }),
       headers: { origin: "http://localhost", "x-real-ip": "203.0.113.9" },
     }),
   );
@@ -74,4 +79,15 @@ test("a build is a one-off charge with every payment method", async () => {
   assert.equal(sent.plan, undefined);
   assert.equal(sent.channels, undefined);
   assert.equal((sent.metadata as Record<string, unknown>).addCare, true);
+});
+
+test("a build from a page showing older terms is refused", async () => {
+  const before = initialized.length;
+  const response = await checkout({
+    packageId: "starter-site",
+    acceptTerms: "on",
+    termsVersion: "2000-01-01",
+  });
+  assert.match(response.headers.get("location")!, /error=terms_changed/);
+  assert.equal(initialized.length, before);
 });
