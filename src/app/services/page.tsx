@@ -153,6 +153,10 @@ function PackageCard({ pkg }: { pkg: ServicePackage }) {
               I agree to the{" "}
               <Link href="/terms" target="_blank" className="text-accent hover:underline">
                 terms
+              </Link>{" "}
+              and have read the{" "}
+              <Link href="/privacy" target="_blank" className="text-accent hover:underline">
+                privacy notice
               </Link>
               .
             </span>
