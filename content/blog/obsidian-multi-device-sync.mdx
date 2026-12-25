@@ -1,0 +1,44 @@
+---
+title: "A free Obsidian sync setup across two PCs and an Android phone"
+date: "2026-11-19"
+excerpt: "Syncthing between computers, Google Drive and DriveSync for the phone, and the two settings that stopped conflict files and broken layouts."
+tags: ["Productivity", "Obsidian", "Tools"]
+---
+
+For a long time my notes lived in pieces across three devices. If I needed a snippet or a meeting note on my phone, it was guaranteed to be sitting on my desktop at home.
+
+Because I use Obsidian, every note is a plain-text Markdown file on disk. That meant I didn't need a proprietary sync service. I only needed to keep **one folder** in sync across devices.
+
+Here's the setup I landed on this year. It costs nothing.
+
+## PC to PC: Syncthing
+
+My desktop and laptop sync directly with **Syncthing**: peer-to-peer, fast, private, and with no cloud storage in between.
+
+## Phone: Google Drive and DriveSync
+
+Syncthing on Android was finicky, because battery optimisation kept killing it in the background. So for the phone I route the vault through **Google Drive**, and use **DriveSync** to mirror it into a local folder that Obsidian opens.
+
+The bridge between the two is my laptop. Its copy of the vault lives inside its Google Drive folder, so Syncthing keeps the desktop and laptop in step, and Google Drive carries that same folder on to the phone.
+
+## The two settings I wish I'd set on day one
+
+Two problems kept showing up, and two small changes in Syncthing and DriveSync fixed both.
+
+**1. Conflict files.** Obsidian saves in the background, so the phone kept producing duplicate `.sync-conflict` files. The fix is to let the newest change win instead of keeping copies:
+
+- Syncthing on the PCs: set `maxConflicts` to `0`;
+- DriveSync on the phone: choose "Use newest".
+
+**2. Layouts overwriting each other.** The desktop's window layout kept syncing to the phone and wrecking the mobile view. Obsidian stores that layout in `.obsidian/workspace.json`, so I excluded it on both sides:
+
+- Syncthing: add `.obsidian/workspace.json` to `.stignore`;
+- DriveSync: add the same file to its filters.
+
+## The result
+
+Anything I write at my desk is on my phone before I've walked out the door. It cost $0, took a short time to set up, and taught me more about how file sync actually works than any paid tool would have.
+
+I wrote a step-by-step Markdown runbook for this exact setup. [Get in touch](/contact) if you'd like a copy.
+
+How do you keep notes in sync between your desktop and your phone?

@@ -1,0 +1,39 @@
+---
+title: "Our preview build died on boot. A free-tier Redis quota was the reason."
+date: "2026-06-29"
+excerpt: "Background connection logic burned through a 500,000-request monthly limit in two weeks. How we found it, and why we moved the cache next to the backend."
+tags: ["Backend", "Redis", "Expo", "BizSawa"]
+---
+
+Today BizSawa's preview build crashed right after the splash screen, with a backend that refused to start.
+
+The cause: our Redis cache was on a free tier with a **500,000-request monthly limit**, and that limit is exactly that, a hard limit.
+
+## What happened
+
+Our background connection logic was far chattier than we realised. It was quietly sending commands to Upstash Redis all day, and burned through the whole month's quota before the month was half over.
+
+Once the quota was gone:
+
+1. the cache rejected new connections;
+2. the backend failed on boot, because it couldn't reach the cache;
+3. the app crashed after the splash screen, because the backend never came up.
+
+Free tier capped, connection rejected, backend dead on boot.
+
+## The fix
+
+We moved the caching layer to **Render's built-in Key Value service**, which runs on open-source Valkey, a Redis-compatible store. Two things made it the right choice:
+
+- **It runs on Render's private network,** right next to our backend. No public internet routing and no external firewall rules to maintain.
+- **No per-request ceiling** that can take the app down halfway through a month, or break smoke tests at 2 AM.
+
+It's the same lesson as our database move: when the backend lives on one provider, keeping its supporting services on the same network removes a whole category of failure.
+
+## What I'd tell my past self
+
+- **Co-locate your cache with your backend.** Fewer network hops and fewer external limits.
+- **Check your connection pools and background jobs before your users do.** A loop that reconnects or polls too often can cost more than all your real traffic.
+- **Prefix public Expo variables with `EXPO_PUBLIC_`.** Expo only exposes environment variables with that prefix to the app. Without it, a value you set is simply missing at runtime.
+
+Then back to the regularly scheduled programming.
