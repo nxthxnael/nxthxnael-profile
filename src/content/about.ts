@@ -1,5 +1,5 @@
 export const bio = [
-  "I'm nxthxnael, a software engineer in Nairobi. I move between writing code, designing interfaces, and building businesses, usually all on the same project.",
+  "I'm Nathanael Mutua, known online as nxthxnael, a software engineer in Nairobi. I move between writing code, designing interfaces, and building businesses, usually all on the same project.",
   "I'm currently an IT Intern on NCBA Group's SAP Developer & Support team. Before that I built production web apps, mobile apps and REST APIs as an attaché and intern, and I graduated in Software Engineering from Murang'a University of Technology (Second Class Upper, 2026).",
   "That range means I can take something from a rough idea to a shipped product without losing the thread between them: I can scope it, design it, build it, and figure out how it should make money. I'm especially drawn to fintech and tools for East African businesses.",
 ];
