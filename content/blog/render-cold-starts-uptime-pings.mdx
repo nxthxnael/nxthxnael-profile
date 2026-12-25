@@ -1,0 +1,39 @@
+---
+title: "Fixing Render cold starts with two pingers that don't copy each other"
+date: "2026-07-13"
+excerpt: "Cronjob.org keeps the instance warm every 5 minutes; UptimeRobot watches it every 15 and only speaks up when something is really down."
+tags: ["DevOps", "Backend", "Render"]
+---
+
+While building the mobile version of one of my projects, I kept hitting slow first requests. The backend runs on Render, and when an instance sat idle, the next request paid for a **cold start**: the time it takes for the service to wake up before it can answer.
+
+Keeping a backend fast doesn't need a big infrastructure change. It needs a little tactical configuration.
+
+## The first attempt
+
+I pointed two tools at my `/public/health` endpoint: Cronjob.org and UptimeRobot. Both pinged it, both alerted me, and it felt like overkill. Two tools hitting one endpoint for the same reason is just two ways to get the same notification.
+
+## Splitting the jobs
+
+The fix was to give each tool one job, so they stop copying each other's homework.
+
+| Tool | Role | Interval | Alerts |
+| --- | --- | --- | --- |
+| Cronjob.org | **The driver:** keeps the instance warm | Every 5 minutes | Off |
+| UptimeRobot | **The security guard:** watches for real outages | Every 15 minutes | On |
+
+**Cronjob.org** runs on a tight 5-minute schedule. Its only job is to keep the container awake and ready for real traffic. I turned its failure notifications off completely, so my inbox stays clean.
+
+**UptimeRobot** runs on a looser 15-minute schedule. It ignores warming entirely and acts as a silent watchdog. It only alerts me when the server has actually crashed or gone offline. (Maybe it's just me, but I prefer UptimeRobot's alerts to Cronjob.org's.)
+
+## Why this works
+
+- The app stays warm, so users don't wait on a cold start.
+- I get exactly one alert when something is really wrong, not two.
+- Routine maintenance doesn't double-spam me.
+
+## What I'm trying next
+
+In other projects I'm experimenting with keeping the warm-up inside the app itself: a goroutine with an internal ticker that starts when the Go service boots, instead of relying on an outside service.
+
+How do you separate responsibilities in your deployment setup?
