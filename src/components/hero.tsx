@@ -14,7 +14,7 @@ export function Hero() {
     <section className="relative flex min-h-[70dvh] flex-col items-center justify-center overflow-hidden bg-grid bg-glow px-6 py-16 short:pb-16 short:pt-10">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center short:gap-4">
         <span className="motion-safe:animate-fade-up rounded-full border border-border bg-card px-4 py-1 text-xs font-medium text-muted-foreground">
-          Hi, I&apos;m nxthxnael
+          Hi, I&apos;m Nathanael Mutua (nxthxnael)
         </span>
 
         <h1 className="motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] text-glow-gradient text-balance text-4xl font-semibold tracking-tight short:text-3xl sm:text-6xl sm:short:text-5xl">

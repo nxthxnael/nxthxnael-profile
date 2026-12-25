@@ -18,6 +18,17 @@ const cspHeader = `
   .trim();
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        // Only the production vercel.app address; preview deployments keep their own hosts.
+        source: "/:path*",
+        has: [{ type: "host", value: "nxthxnael-profile.vercel.app" }],
+        destination: "https://nxthxnael.dev/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -11,6 +11,7 @@ import {
 import { termsVersion } from "@/content/terms";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services",
   description:
     "Website builds, monthly care plans, and SEO, plus design and business services.",
