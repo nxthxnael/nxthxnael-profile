@@ -75,7 +75,7 @@ export function TipForm() {
           className="rounded-lg border border-border bg-card px-3 py-2 text-sm text-card-foreground outline-none focus:border-accent"
         />
         <p id="tip-email-hint" className="text-xs text-muted-foreground">
-          Paystack sends your receipt here. See the{" "}
+          Paystack uses this for your payment record and receipt. See the{" "}
           <Link href="/privacy" className="text-accent hover:underline">
             privacy notice
           </Link>
