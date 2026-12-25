@@ -1,5 +1,5 @@
-// Intentionally public contact address, interim until a real domain/VPS is set up.
-export const contactEmail = "hello@nxthxnael.dev";
+// Intentionally public contact address; forwards through Cloudflare Email Routing.
+export const contactEmail = "info@nxthxnael.dev";
 
 export const socials = [
   { href: "https://github.com/nxthxnael", label: "GitHub" },
