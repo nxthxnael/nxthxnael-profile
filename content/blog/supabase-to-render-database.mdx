@@ -1,0 +1,37 @@
+---
+title: "Why we moved BizSawa's database from Supabase to Render"
+date: "2026-06-17"
+excerpt: "Supabase is excellent. But once our backend lived on Render, putting the database on the same network removed a whole class of connection problems."
+tags: ["Backend", "Infrastructure", "BizSawa"]
+---
+
+We recently moved BizSawa's database from Supabase to Render, and the difference in day-to-day friction was bigger than I expected.
+
+To be clear: Supabase is a fantastic product. This isn't a "Supabase bad" post. It's about what happens when your database and your backend live on different platforms.
+
+## The friction
+
+Our backend services already ran on Render. The database sat on Supabase. Every service that needed data had to cross the public internet to reach it, and that's where the time went:
+
+- **IPv4 versus IPv6.** Making sure every service could reach the database over the right address type, and paying attention to which connection options supported which.
+- **Connection proxying and pooling.** Choosing the right pooler mode and connection string for each service, and keeping those choices consistent as we added services.
+
+Neither is hard on its own. Together, they were a steady tax on keeping services talking cleanly across platforms.
+
+## The move
+
+Render offers managed Postgres on the same private network as the services that use it. Once the database moved there:
+
+- services connect over the internal network, with no public routing;
+- there are no connection string gymnastics or IP pooling workarounds;
+- data fetching got noticeably faster, because requests no longer leave the provider's network.
+
+## The trade-off
+
+Co-locating on one provider isn't free. You give up Supabase's extras, like its auth, storage and dashboard, and you tie more of your stack to one vendor. For BizSawa that was the right call, because we were mostly using Supabase as a Postgres host, and the backend was already on Render.
+
+If you're using Supabase for its whole platform, the calculation is different. If you're only using it as a database while your backend lives somewhere else, ask whether the network hop is costing you more than you think.
+
+## The lesson
+
+The best architecture decision isn't always the flashiest tool. Often it's the one that removes the most friction from the path between your code and your data.
