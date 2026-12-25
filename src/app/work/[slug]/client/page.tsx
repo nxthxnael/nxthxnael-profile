@@ -138,7 +138,11 @@ async function ClientArea({
     return (
       <form action={requestLink.bind(null, slug)} className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">
-          I&apos;ll email you a sign-in link.
+          I&apos;ll email you a sign-in link. See the{" "}
+          <Link href="/privacy" className="text-accent hover:underline">
+            privacy notice
+          </Link>{" "}
+          for how your address is used.
         </p>
         {expired ? (
           <Notice tone="info">
