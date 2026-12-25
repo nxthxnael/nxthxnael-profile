@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/contact-form";
 import { contactEmail, socials } from "@/content/contact";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: "Get in touch.",
 };

@@ -4,6 +4,7 @@ import { SerwistProvider } from "@serwist/turbopack/react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { SITE_ORIGIN } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,6 +24,7 @@ const APP_DESCRIPTION =
   "Portfolio of nxthxnael — developer, designer, and entrepreneur.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   applicationName: APP_NAME,
   title: {
     default: APP_DEFAULT_TITLE,

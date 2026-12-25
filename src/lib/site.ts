@@ -16,3 +16,6 @@ export function siteUrl(value = process.env.SITE_URL): string | null {
   }
   return null;
 }
+
+/** The production origin, used for canonical URLs, the sitemap and structured data. */
+export const SITE_ORIGIN = "https://nxthxnael.dev";

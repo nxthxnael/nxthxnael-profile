@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/page-header";
 import { termsVersion } from "@/content/terms";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms",
   description:
     "Terms for website builds, hosting and monthly care plans from nxthxnael.dev.",

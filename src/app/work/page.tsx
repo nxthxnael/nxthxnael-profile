@@ -4,6 +4,7 @@ import { ProjectCard } from "@/components/project-card";
 import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work" },
   title: "Work",
   description: "Selected projects across product, design, and business.",
 };
