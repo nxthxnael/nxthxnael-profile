@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import { CtaBand } from "@/components/cta-band";
 import { getAllPosts, getPostSource } from "@/lib/blog";
 import type { PostFrontmatter } from "@/lib/blog";
 
@@ -85,6 +86,7 @@ export default async function BlogPostPage({
           {content}
         </article>
       </section>
+      <CtaBand />
     </>
   );
 }

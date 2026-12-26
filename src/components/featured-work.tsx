@@ -6,21 +6,21 @@ export function FeaturedWork() {
   const featured = getFeaturedProjects();
 
   return (
-    <section id="selected-work" className="scroll-mt-16 border-t border-border px-6 pb-20 pt-12 short:pt-8">
+    <section className="border-t px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-            Selected work
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Recent work
           </h2>
           <Link
             href="/work"
-            className="shrink-0 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="shrink-0 font-medium text-accent hover:underline"
           >
-            View all →
+            All projects
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-5 short:mt-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CtaBand } from "@/components/cta-band";
 import { PageHeader } from "@/components/page-header";
 import { bio, skillGroups, timeline } from "@/content/about";
 import { certifications } from "@/content/certifications";
@@ -139,6 +140,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <CtaBand />
     </>
   );
 }
