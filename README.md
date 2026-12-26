@@ -36,14 +36,14 @@ The service worker is defined in [`src/app/sw.ts`](src/app/sw.ts) and served at 
 
 ## Payments (Paystack)
 
-The `/services` page sells fixed-scope packages (priced in KES) and accepts tips, both via [Paystack](https://paystack.com/docs/payments/accept-payments/)'s hosted checkout.
+The `/services` page sells fixed-scope packages (priced in KES) and accepts tips, both via [Paystack](https://paystack.com/docs/payments/accept-payments/)'s hosted checkout. Packages without a set price show “Quoted” and open the contact form instead.
 
 1. Copy `.env.example` to `.env.local`.
 2. Add a Paystack secret key (test or live) as `PAYSTACK_SECRET_KEY` — get one from the [Paystack dashboard](https://dashboard.paystack.com/#/settings/developers).
 3. For the monthly care plans, create a monthly Plan per tier in Paystack (Products → Plans) with the same price as `src/content/services.ts`, and add its code as `PAYSTACK_PLAN_CARE` / `PAYSTACK_PLAN_GROW`. Checkout passes the plan code, so Paystack creates the subscription and charges renewals itself.
 4. Restart the dev server. Without a key, checkout still works end to end but lands on `/services/cancel` with a clear "payments aren't set up yet" message instead of erroring.
 
-Packages, currency, and tip amounts are defined in [`src/content/services.ts`](src/content/services.ts) — “Websites and web apps” prices are founding-client rates; “Design and advice” prices are still placeholders. `src/lib/paystack.ts` wraps Paystack's REST API directly (`/transaction/initialize` and `/transaction/verify`) — no SDK dependency needed. Customers enter their email at checkout, which Paystack requires; on completion they land on `/services/success`, which verifies the transaction status server-side before showing confirmation.
+Packages, currency, and tip amounts are defined in [`src/content/services.ts`](src/content/services.ts) — “Websites and web apps” prices are founding-client rates; “Design and advice” packages are quoted until they have a price. `src/lib/paystack.ts` wraps Paystack's REST API directly (`/transaction/initialize` and `/transaction/verify`) — no SDK dependency needed. Customers enter their email at checkout, which Paystack requires; on completion they land on `/services/success`, which verifies the transaction status server-side before showing confirmation.
 
 ### Webhook + Discord notifications
 

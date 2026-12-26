@@ -1,19 +1,20 @@
-// Website packages are at founding-client rates; the design and advice
-// packages are still placeholders to review before going live.
+// Website packages are at founding-client rates. The design and advice packages
+// have no set price yet, so they are quoted and can't be paid for online.
 
 export type ServicePackage = {
   id: string;
   name: string;
   category: "Websites and web apps" | "Design and advice";
   description: string;
+  /** 0 means no set price: the site says "Quoted", and it needs `bookCall`. */
   priceInKobo: number;
   currency: string;
   features: string[];
   /** "monthly" packages subscribe to the Paystack plan in `planEnvKey`. */
   billing?: "once" | "monthly";
   planEnvKey?: string;
-  /** Scoped on a call instead of checked out; the price is a "from" price. */
-  bookCall?: boolean;
+  /** Scoped on a call, not checked out: the contact topic its button opens. */
+  bookCall?: "web-app" | "care" | "design" | "advice";
   /** Build checkout offers Care with the first months free (see webhook). */
   offersCare?: boolean;
   /** The one I'd suggest to most people in its group. */
@@ -61,7 +62,7 @@ export const servicePackages: ServicePackage[] = [
     description: "Online shops, bookings, or a small web app, scoped on a free call.",
     priceInKobo: 6_000_000,
     currency,
-    bookCall: true,
+    bookCall: "web-app",
     features: [
       "Paystack / M-Pesa payments",
       "Logins and dashboards",
@@ -118,7 +119,7 @@ export const servicePackages: ServicePackage[] = [
     priceInKobo: 1_000_000,
     currency,
     billing: "monthly",
-    bookCall: true,
+    bookCall: "care",
     features: [
       "Everything in Grow",
       "~6–8 hrs of dev/design a month",
@@ -131,18 +132,20 @@ export const servicePackages: ServicePackage[] = [
     name: "Brand & UI Kit",
     category: "Design and advice",
     description: "Logo, color and type system, and a core set of UI components.",
-    priceInKobo: 4_500_000,
+    priceInKobo: 0,
     currency,
     features: ["Logo + identity", "Design tokens", "Component library"],
+    bookCall: "design",
   },
   {
     id: "product-design-sprint",
     name: "Product Design Sprint",
     category: "Design and advice",
     description: "A focused two-week sprint designing a specific feature or MVP slice.",
-    priceInKobo: 12_000_000,
+    priceInKobo: 0,
     currency,
     features: ["Research + wireframes", "High-fidelity UI", "Dev-ready handoff"],
+    bookCall: "design",
   },
   {
     id: "startup-advisory",
@@ -150,9 +153,10 @@ export const servicePackages: ServicePackage[] = [
     category: "Design and advice",
     description:
       "A working session on product strategy, positioning, or go-to-market.",
-    priceInKobo: 1_200_000,
+    priceInKobo: 0,
     currency,
     features: ["90-minute session", "Written summary", "Follow-up notes"],
+    bookCall: "advice",
   },
 ];
 

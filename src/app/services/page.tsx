@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
   title: "Services",
   description:
-    "Fixed-price websites, online shops, monthly care plans, design and product advice from a developer in Nairobi. Prices shown, book online.",
+    "Fixed-price websites, online shops, monthly care plans, design and product advice from a developer in Nairobi. See website prices and book online.",
 };
 
 const categories: ServicePackage["category"][] = [
@@ -27,7 +27,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="Fixed prices, booked online."
+        title="Clear prices, booked online."
         description="Pick a package and pay online, or tell me what you need and I'll quote it."
       />
 
@@ -116,7 +116,9 @@ const buttonClass =
   "flex h-11 w-full cursor-pointer list-none items-center justify-center rounded-full px-5 text-sm font-medium transition-opacity hover:opacity-90 [&::-webkit-details-marker]:hidden";
 
 function PackageCard({ pkg }: { pkg: ServicePackage }) {
-  const price = formatPrice(pkg.priceInKobo, pkg.currency);
+  const price = pkg.priceInKobo
+    ? formatPrice(pkg.priceInKobo, pkg.currency)
+    : "Quoted";
 
   return (
     <div
@@ -133,7 +135,7 @@ function PackageCard({ pkg }: { pkg: ServicePackage }) {
         ) : null}
       </h4>
       <p className="mt-3 text-2xl font-semibold tracking-tight">
-        {pkg.bookCall ? (
+        {pkg.bookCall && pkg.priceInKobo ? (
           <span className="text-sm font-normal text-muted-foreground">
             from{" "}
           </span>
@@ -155,10 +157,10 @@ function PackageCard({ pkg }: { pkg: ServicePackage }) {
 
       {pkg.bookCall ? (
         <Link
-          href={`/contact?topic=${pkg.billing === "monthly" ? "care" : "web-app"}`}
+          href={`/contact?topic=${pkg.bookCall}`}
           className={`${buttonClass} mt-auto border border-accent! text-accent`}
         >
-          Book a call
+          {pkg.priceInKobo ? "Book a call" : "Ask for a quote"}
         </Link>
       ) : (
         // One checkout open at a time: details with the same name close each other.

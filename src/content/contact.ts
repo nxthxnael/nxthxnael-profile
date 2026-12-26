@@ -1,6 +1,11 @@
 // Intentionally public contact address; forwards through Cloudflare Email Routing.
 export const contactEmail = "info@nxthxnael.dev";
 
+export const whatsapp = {
+  href: "https://wa.me/254718796084",
+  label: "+254 718 796 084",
+};
+
 export const socials = [
   { href: "https://github.com/nxthxnael", label: "GitHub" },
   { href: "https://linkedin.com/in/nxthxnael", label: "LinkedIn" },
