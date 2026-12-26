@@ -47,9 +47,9 @@ const expectedPricesInKobo: Record<string, number> = {
   "care-plan": 300_000,
   "grow-plan": 700_000,
   "partner-plan": 1_000_000,
-  "brand-ui-kit": 4_500_000,
-  "product-design-sprint": 12_000_000,
-  "startup-advisory": 1_200_000,
+  "brand-ui-kit": 0,
+  "product-design-sprint": 0,
+  "startup-advisory": 0,
 };
 
 test("every package has a unique id and exactly its expected price", () => {
@@ -60,6 +60,8 @@ test("every package has a unique id and exactly its expected price", () => {
   for (const pkg of servicePackages) {
     assert.equal(pkg.priceInKobo, expectedPricesInKobo[pkg.id], pkg.id);
     assert.equal(getPackageById(pkg.id), pkg);
+    // Without a price, a package must never reach the checkout.
+    if (!pkg.priceInKobo) assert.ok(pkg.bookCall, pkg.id);
   }
 
   assert.equal(getPackageById("nope"), undefined);
