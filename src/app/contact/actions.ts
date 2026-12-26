@@ -1,5 +1,6 @@
 "use server";
 
+import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { contactEmail, enquiryTopics } from "@/content/contact";
 import { checkContactRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -7,6 +8,8 @@ import { checkContactRateLimit, getClientIp } from "@/lib/rate-limit";
 export type ContactState = {
   status: "idle" | "sent" | "error";
   error?: string;
+  /** When the answer came back, so two identical failures still count as two. */
+  at?: number;
   /** What was typed, so a failed send never costs the visitor their message. */
   values?: { name: string; email: string; topic: string; message: string };
 };
@@ -29,6 +32,7 @@ export async function sendMessage(
   const fail = (error: string): ContactState => ({
     status: "error",
     error,
+    at: Date.now(),
     values,
   });
 
@@ -65,6 +69,10 @@ export async function sendMessage(
       headers: {
         Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
         "Content-Type": "application/json",
+        // A retry after a lost reply must not email me the same message twice.
+        "Idempotency-Key": createHash("sha256")
+          .update(JSON.stringify(values))
+          .digest("hex"),
       },
       body: JSON.stringify({
         from: "nxthxnael.dev <website@nxthxnael.dev>",
