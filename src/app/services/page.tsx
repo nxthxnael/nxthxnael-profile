@@ -27,7 +27,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="Clear scope, clear price."
+        title="Fixed prices, booked online."
         description="Pick a package and pay online, or tell me what you need and I'll quote it."
       />
 
@@ -44,7 +44,10 @@ export default function ServicesPage() {
             className="px-6 py-14 not-first-of-type:border-t"
           >
             <div className="mx-auto max-w-6xl">
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2
+                id={category === "Design and advice" ? "design" : undefined}
+                className="scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
                 {category}
               </h2>
               {monthly.length > 0 ? (
