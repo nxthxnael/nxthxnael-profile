@@ -42,6 +42,14 @@ const webhookLimiter = redis
     })
   : null;
 
+const contactLimiter = redis
+  ? new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(5, "600 s"),
+      prefix: "ratelimit:contact",
+    })
+  : null;
+
 const signInLimiter = redis
   ? new Ratelimit({
       redis,
@@ -78,6 +86,9 @@ export const checkCheckoutRateLimit = (ip: string) =>
 
 export const checkWebhookRateLimit = (ip: string) =>
   checkLimit(webhookLimiter, ip);
+
+export const checkContactRateLimit = (ip: string) =>
+  checkLimit(contactLimiter, ip);
 
 /**
  * Fails closed: "unavailable" when Upstash is missing or errors, so sign-in
