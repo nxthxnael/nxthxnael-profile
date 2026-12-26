@@ -27,6 +27,17 @@ const nextConfig: NextConfig = {
         destination: "https://nxthxnael.dev/:path*",
         permanent: true,
       },
+      // Projects that were renamed or taken off the site.
+      {
+        source: "/work/ui-agent-chrome-extension",
+        destination: "/work/component-remix-engine",
+        permanent: true,
+      },
+      {
+        source: "/work/:slug(mobile-learning-platform|notely-mui|blogit-platform)",
+        destination: "/work",
+        permanent: true,
+      },
     ];
   },
   async headers() {
