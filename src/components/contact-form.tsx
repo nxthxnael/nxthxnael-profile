@@ -29,14 +29,10 @@ export function ContactForm({ topic }: { topic?: string }) {
     );
   }
 
-  // Keyed on the state so a failed send puts back what was typed: React clears
+  // Keyed on each answer so a failed send puts back what was typed: React clears
   // the fields of a form after its action runs.
   return (
-    <form
-      action={action}
-      key={JSON.stringify(state)}
-      className="flex flex-col gap-5"
-    >
+    <form action={action} key={state.at} className="flex flex-col gap-5">
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         What do you need?
         <select

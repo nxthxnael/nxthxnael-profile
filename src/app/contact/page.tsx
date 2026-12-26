@@ -30,7 +30,7 @@ export default async function ContactPage({
       <section className="px-6 py-16">
         <div className="mx-auto grid max-w-4xl gap-12 sm:grid-cols-[1.4fr_1fr]">
           <div>
-            <ContactForm topic={known} />
+            <ContactForm key={known} topic={known} />
             <p className="mt-4 text-xs text-muted-foreground">
               I only use your details to reply. See the{" "}
               <Link href="/privacy" className="text-accent hover:underline">
