@@ -164,9 +164,12 @@ function PackageCard({ pkg }: { pkg: ServicePackage }) {
         // One checkout open at a time: details with the same name close each other.
         <details name="checkout" className="group mt-auto">
           <summary
-            className={`${buttonClass} bg-accent text-accent-foreground group-open:hidden`}
+            className={`${buttonClass} bg-accent text-accent-foreground group-open:mb-2 group-open:justify-start group-open:bg-transparent group-open:px-0 group-open:text-muted-foreground`}
           >
-            {pkg.billing === "monthly" ? "Subscribe" : "Book this"}
+            <span className="group-open:hidden">
+              {pkg.billing === "monthly" ? "Subscribe" : "Book this"}
+            </span>
+            <span className="hidden group-open:inline">Close</span>
           </summary>
           <CheckoutForm pkg={pkg} price={price} />
         </details>
