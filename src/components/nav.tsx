@@ -1,40 +1,46 @@
 import Link from "next/link";
+import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ServicesNavDropdown } from "@/components/services-nav-dropdown";
 
 const links = [
-  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-6">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/80 px-6 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3">
         <Link
           href="/"
-          className="shrink-0 text-sm font-semibold tracking-tight"
+          className="mr-auto flex h-11 shrink-0 items-center font-semibold tracking-tight sm:mr-6"
         >
           nxthxnael
         </Link>
-        <nav className="hidden min-w-0 flex-1 items-center gap-6 text-sm text-muted-foreground sm:flex">
+        <nav
+          aria-label="Main"
+          className="mr-auto hidden items-center gap-6 text-sm sm:flex"
+        >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="shrink-0 transition-colors hover:text-foreground"
+              className="text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="flex-1 sm:hidden" />
-        <ServicesNavDropdown pageLinks={links} />
-        <div className="flex shrink-0 items-center gap-3">
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
+        <Link
+          href="/contact"
+          className="hidden h-10 items-center rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 sm:flex"
+        >
+          Start a project
+        </Link>
+        <MobileMenu links={links} />
       </div>
     </header>
   );

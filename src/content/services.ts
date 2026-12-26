@@ -1,10 +1,10 @@
-// Web Development & SEO packages are at founding-client rates; the Design and
-// Business packages are still placeholders to review before going live.
+// Website packages are at founding-client rates; the design and advice
+// packages are still placeholders to review before going live.
 
 export type ServicePackage = {
   id: string;
   name: string;
-  category: "Web Development & SEO" | "Design" | "Business";
+  category: "Websites and web apps" | "Design and advice";
   description: string;
   priceInKobo: number;
   currency: string;
@@ -16,7 +16,8 @@ export type ServicePackage = {
   bookCall?: boolean;
   /** Build checkout offers Care with the first months free (see webhook). */
   offersCare?: boolean;
-  popular?: boolean;
+  /** The one I'd suggest to most people in its group. */
+  recommended?: boolean;
 };
 
 export const currency = "KES";
@@ -25,7 +26,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "starter-site",
     name: "Starter Site",
-    category: "Web Development & SEO",
+    category: "Websites and web apps",
     description: "A one-page site that gets a solo or side business online fast.",
     priceInKobo: 1_500_000,
     currency,
@@ -40,12 +41,12 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "business-site",
     name: "Business Site",
-    category: "Web Development & SEO",
+    category: "Websites and web apps",
     description: "A multi-page site for a small business that wants to be found.",
     priceInKobo: 4_000_000,
     currency,
     offersCare: true,
-    popular: true,
+    recommended: true,
     features: [
       "Up to 5 pages",
       "Simple blog or gallery",
@@ -56,7 +57,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "custom-build",
     name: "Custom Build",
-    category: "Web Development & SEO",
+    category: "Websites and web apps",
     description: "Online shops, bookings, or a small web app, scoped on a free call.",
     priceInKobo: 6_000_000,
     currency,
@@ -70,7 +71,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "site-seo-audit",
     name: "Website & SEO Audit",
-    category: "Web Development & SEO",
+    category: "Websites and web apps",
     description: "A review of your current site's speed, SEO, and bugs, with quick wins.",
     priceInKobo: 400_000,
     currency,
@@ -79,7 +80,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "care-plan",
     name: "Care",
-    category: "Web Development & SEO",
+    category: "Websites and web apps",
     description: "Hosting and upkeep so your site stays fast, secure, and online.",
     priceInKobo: 300_000,
     currency,
@@ -95,13 +96,13 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "grow-plan",
     name: "Grow",
-    category: "Web Development & SEO",
+    category: "Websites and web apps",
     description: "Everything in Care, plus regular changes and SEO to keep growing.",
     priceInKobo: 700_000,
     currency,
     billing: "monthly",
     planEnvKey: "PAYSTACK_PLAN_GROW",
-    popular: true,
+    recommended: true,
     features: [
       "Everything in Care",
       "2–3 hrs of changes a month",
@@ -112,7 +113,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "partner-plan",
     name: "Partner",
-    category: "Web Development & SEO",
+    category: "Websites and web apps",
     description: "Everything in Grow, plus ongoing design and development time.",
     priceInKobo: 1_000_000,
     currency,
@@ -128,7 +129,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "brand-ui-kit",
     name: "Brand & UI Kit",
-    category: "Design",
+    category: "Design and advice",
     description: "Logo, color and type system, and a core set of UI components.",
     priceInKobo: 4_500_000,
     currency,
@@ -137,7 +138,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "product-design-sprint",
     name: "Product Design Sprint",
-    category: "Design",
+    category: "Design and advice",
     description: "A focused two-week sprint designing a specific feature or MVP slice.",
     priceInKobo: 12_000_000,
     currency,
@@ -146,7 +147,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: "startup-advisory",
     name: "Startup Advisory Session",
-    category: "Business",
+    category: "Design and advice",
     description:
       "A working session on product strategy, positioning, or go-to-market.",
     priceInKobo: 1_200_000,

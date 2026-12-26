@@ -3,8 +3,8 @@ import { socials } from "@/content/contact";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 px-6 py-10 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+    <footer className="border-t border-border px-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 py-10 text-xs text-muted-foreground sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} nxthxnael. All rights reserved.</p>
         <div className="flex items-center gap-4">
           <Link href="/support" className="transition-colors hover:text-foreground">
