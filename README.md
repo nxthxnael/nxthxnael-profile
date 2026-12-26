@@ -36,7 +36,7 @@ The service worker is defined in [`src/app/sw.ts`](src/app/sw.ts) and served at 
 
 ## Payments (Paystack)
 
-The `/services` page sells fixed-scope packages (priced in KES) and accepts tips, both via [Paystack](https://paystack.com/docs/payments/accept-payments/)'s hosted checkout.
+The `/services` page sells fixed-scope packages (priced in KES) and accepts tips, both via [Paystack](https://paystack.com/docs/payments/accept-payments/)'s hosted checkout. Packages without a set price show “Quoted” and open the contact form instead.
 
 1. Copy `.env.example` to `.env.local`.
 2. Add a Paystack secret key (test or live) as `PAYSTACK_SECRET_KEY` — get one from the [Paystack dashboard](https://dashboard.paystack.com/#/settings/developers).
