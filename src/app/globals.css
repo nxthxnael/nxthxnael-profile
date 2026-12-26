@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
-/* Laptop and phone screens too short for the full hero spacing. */
-@custom-variant short (@media (max-height: 800px));
 
 :root {
   --background: #f7f7fb;
@@ -77,20 +75,6 @@ body {
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
-}
-
-/* Soft ambient glow, meant to sit behind hero headlines/cards. */
-.bg-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    60% 50% at 50% 0%,
-    var(--glow) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
 }
 
 @utility animate-fade-up {
