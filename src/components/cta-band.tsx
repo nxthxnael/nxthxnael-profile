@@ -1,30 +1,35 @@
 import Link from "next/link";
+import { contactEmail } from "@/content/contact";
 
-export function CtaBand() {
+/** The same ask at the end of every page that could lead to work. */
+export function CtaBand({
+  title = "Tell me what you're trying to build.",
+}: {
+  title?: string;
+}) {
   return (
-    <section className="relative overflow-hidden border-t border-border bg-grid px-6 py-20">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Have a project in mind?
-        </h2>
-        <p className="max-w-md text-sm text-muted-foreground sm:text-base">
-          Whether it&apos;s a productized service, a one-off build, or just an
-          idea worth talking through — I&apos;d like to hear about it.
-        </p>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Link
-            href="/services"
-            className="rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
-          >
-            See services
-          </Link>
-          <Link
-            href="/contact"
-            className="rounded-full border border-border px-6 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
-          >
-            Contact me
-          </Link>
+    <section className="bg-[#0b0d2a] px-6 py-20 text-white">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-8">
+        <div>
+          <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">
+            {title}
+          </h2>
+          <p className="mt-4 text-[#b9bfdc]">
+            Or email{" "}
+            <a
+              href={`mailto:${contactEmail}`}
+              className="text-white underline underline-offset-4"
+            >
+              {contactEmail}
+            </a>
+          </p>
         </div>
+        <Link
+          href="/contact"
+          className="flex h-12 items-center rounded-full bg-white px-7 font-medium text-[#0b1020] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          Start a project
+        </Link>
       </div>
     </section>
   );

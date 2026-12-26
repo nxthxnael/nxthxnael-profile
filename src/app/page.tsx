@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
 import { FeaturedWork } from "@/components/featured-work";
-import { Intro } from "@/components/intro";
+import { LatestPosts } from "@/components/latest-posts";
+import { Offers } from "@/components/offers";
+import { Process } from "@/components/process";
+import { Proof } from "@/components/proof";
 import { CtaBand } from "@/components/cta-band";
 import { contactEmail, socials } from "@/content/contact";
 import { SITE_ORIGIN } from "@/lib/site";
@@ -42,8 +45,11 @@ export default function Home() {
         }}
       />
       <Hero />
+      <Offers />
       <FeaturedWork />
-      <Intro />
+      <Proof />
+      <Process />
+      <LatestPosts />
       <CtaBand />
     </>
   );
