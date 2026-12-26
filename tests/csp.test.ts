@@ -17,5 +17,5 @@ test("the checkout forms may redirect to Paystack", async () => {
   const formAction = csp?.value
     .split(";")
     .find((part) => part.trim().startsWith("form-action"));
-  assert.match(formAction ?? "", /https:\/\/checkout\.paystack\.com/);
+  assert.ok(formAction?.trim().split(/\s+/).includes("https://checkout.paystack.com"));
 });
