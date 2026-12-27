@@ -10,7 +10,7 @@ export const socials = [
 export const enquiryTopics = [
   { id: "website", label: "A new website" },
   { id: "web-app", label: "An online shop or web app" },
-  { id: "care", label: "Care for a site I already have" },
+  { id: "care", label: "Ongoing care or development" },
   { id: "design", label: "Brand or product design" },
   { id: "advice", label: "Advice on a product or business" },
   { id: "other", label: "Something else" },
