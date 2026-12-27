@@ -4,6 +4,7 @@ import { bio, skillGroups, timeline } from "@/content/about";
 import { certifications } from "@/content/certifications";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description: "Developer, designer, and entrepreneur.",
 };

@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/page-header";
 import { TipForm } from "@/components/tip-form";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/support" },
   title: "Support",
   description: "Support the work with a tip — no scope required.",
 };

@@ -27,6 +27,7 @@ export async function generateMetadata({
   return {
     title: frontmatter.title,
     description: frontmatter.excerpt,
+    alternates: { canonical: `/blog/${slug}` },
   };
 }
 

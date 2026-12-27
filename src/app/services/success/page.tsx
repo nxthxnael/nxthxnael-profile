@@ -5,6 +5,7 @@ import { REFERENCE_PATTERN, verifyTransaction } from "@/lib/paystack";
 import { checkCheckoutRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const metadata: Metadata = {
+  robots: { index: false },
   title: "Payment status",
 };
 

@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/page-header";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog",
   description: "Notes on building products, design, and business.",
 };

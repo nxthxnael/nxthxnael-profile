@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/page-header";
 const lastUpdated = "2026-12-25";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy",
   description:
     "What personal data nxthxnael.dev collects, why, who handles it and your rights under Kenya's Data Protection Act.",
