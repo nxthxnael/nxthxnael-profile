@@ -119,3 +119,21 @@ body {
   -webkit-background-clip: text;
   color: transparent;
 }
+
+/* Project screens come up as they scroll into view, where the browser can tie motion to scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .screen-rise {
+      animation: screen-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes screen-rise {
+  from {
+    opacity: 0.2;
+    transform: translateY(6rem) scale(0.94);
+  }
+}
