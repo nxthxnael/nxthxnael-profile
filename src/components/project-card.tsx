@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProjectScreen } from "@/components/project-screen";
 import { ProjectSignature } from "@/components/project-signature";
-import { projectLook, type Project } from "@/content/projects";
+import { projectLook, siteName, type Project } from "@/content/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
   const screen = project.screens?.[0];
@@ -17,9 +17,14 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.title}
         </h3>
         <p className="mt-2 text-sm">{project.summary}</p>
-        <p className="mt-auto pt-4 text-xs">
-          {project.status}
-          {project.year ? `, ${project.year}` : ""}
+        <p className="mt-auto pt-4 text-sm">
+          {project.liveUrl ? (
+            <span className="font-semibold">{siteName(project.liveUrl)}</span>
+          ) : null}
+          <span className={project.liveUrl ? "mt-1 block" : ""}>
+            {project.status}
+            {project.year ? `, ${project.year}` : ""}
+          </span>
         </p>
       </div>
       {/* The picture hangs off the bottom edge and comes up a little on hover. */}

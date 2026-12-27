@@ -13,6 +13,8 @@ export type Project = {
   summary: string;
   tags: string[];
   featured?: boolean;
+  /** Something of mine, as opposed to client, team or practice work. */
+  product?: boolean;
   year?: string;
   role?: string;
   /** Where the project stands today, in a few words. */
@@ -179,6 +181,7 @@ export const projects: Project[] = [
   {
     slug: "saidia",
     title: "Saidia",
+    product: true,
     summary:
       "A Windows desktop assistant for IT support. It sees the problem on screen, guides the fix, and writes the ticket if you still need one.",
     tags: ["Tauri", "Rust", "Go", "TypeScript", "PostgreSQL"],
@@ -200,6 +203,7 @@ export const projects: Project[] = [
   {
     slug: "kurahub",
     title: "KuraHub",
+    product: true,
     summary:
       "An independent, non-partisan guide for Kenyan voters. Pick your ward and see who is on your ballot, in English or Kiswahili.",
     tags: ["React", "TypeScript", "Go", "Fiber", "PostgreSQL", "Python"],
@@ -238,6 +242,7 @@ export const projects: Project[] = [
   {
     slug: "qrix",
     title: "QRix",
+    product: true,
     summary:
       "Free QR codes made in your browser. No sign-up, no watermark, and nothing you type leaves your device.",
     tags: ["HTML", "CSS", "JavaScript"],
@@ -267,6 +272,7 @@ export const projects: Project[] = [
   {
     slug: "component-remix-engine",
     title: "Component Remix Engine",
+    product: true,
     summary:
       "A Chrome extension that lifts a component off any page, remixes it from a plain-language prompt, and exports React, Vue or HTML.",
     tags: ["Chrome Extensions", "JavaScript", "Node.js", "LLM APIs"],
@@ -320,6 +326,7 @@ export const projects: Project[] = [
   {
     slug: "food-pos",
     title: "Food POS",
+    product: true,
     summary:
       "A point of sale for a snack stand: pick the item, take the M-Pesa number, close the sale. Now being rebuilt as a paid web product.",
     tags: ["React", "TypeScript", "Vite", "Radix UI"],
@@ -408,3 +415,6 @@ export function projectLook({ look }: Project) {
     "--accent": look.accent,
   } as CSSProperties;
 }
+
+/** The address people would type, such as jobarxsecurity.co.ke. */
+export const siteName = (url: string) => new URL(url).host;

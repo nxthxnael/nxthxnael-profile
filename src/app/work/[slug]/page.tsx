@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CtaBand } from "@/components/cta-band";
 import { LockIcon } from "@/components/lock-icon";
 import { ProjectScreen } from "@/components/project-screen";
 import {
@@ -12,6 +13,7 @@ import {
   getProjectBySlug,
   projectLook,
   projects,
+  siteName,
 } from "@/content/projects";
 
 export function generateStaticParams() {
@@ -93,7 +95,7 @@ export default async function ProjectPage({
                       rel="noreferrer"
                       className={actionClass}
                     >
-                      Visit the site
+                      Visit {siteName(project.liveUrl)}
                     </a>
                   ) : null}
                   {project.repoUrl ? (
@@ -200,6 +202,8 @@ export default async function ProjectPage({
           ) : null}
         </section>
       ) : null}
+
+      <CtaBand title="Need something like this?" />
 
       <Link
         href={`/work/${next.slug}`}
