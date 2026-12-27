@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
-import { contactEmail, enquiryTopics, socials } from "@/content/contact";
+import {
+  contactEmail,
+  enquiryTopics,
+  socials,
+  whatsapp,
+} from "@/content/contact";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -50,6 +55,20 @@ export default async function ContactPage({
                 className="mt-1 block text-sm text-foreground transition-colors hover:text-accent"
               >
                 {contactEmail}
+              </a>
+            </div>
+
+            <div>
+              <h2 className="text-sm font-medium text-muted-foreground">
+                WhatsApp
+              </h2>
+              <a
+                href={whatsapp.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1 block text-sm text-foreground transition-colors hover:text-accent"
+              >
+                {whatsapp.label}
               </a>
             </div>
 

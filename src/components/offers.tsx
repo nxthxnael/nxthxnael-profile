@@ -30,7 +30,6 @@ const offers = [
     name: "Advice on your idea",
     detail: "A 90-minute working session with a written summary",
     from: "startup-advisory",
-    fixed: true,
     href: "/services#design",
   },
 ];
@@ -57,8 +56,9 @@ export function Offers() {
                   </span>
                   <span className="text-muted-foreground">{offer.detail}</span>
                   <span className="font-medium sm:text-right">
-                    {offer.fixed ? "" : "from "}
-                    {formatPrice(pkg.priceInKobo, pkg.currency)}
+                    {pkg.priceInKobo
+                      ? `from ${formatPrice(pkg.priceInKobo, pkg.currency)}`
+                      : "Quoted"}
                     {pkg.billing === "monthly" ? " a month" : ""}
                     <span
                       aria-hidden="true"

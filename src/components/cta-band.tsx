@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contactEmail } from "@/content/contact";
+import { contactEmail, whatsapp } from "@/content/contact";
 
 /** The same ask at the end of every page that could lead to work. */
 export function CtaBand({
@@ -21,6 +21,15 @@ export function CtaBand({
               className="text-white underline underline-offset-4"
             >
               {contactEmail}
+            </a>{" "}
+            or{" "}
+            <a
+              href={whatsapp.href}
+              target="_blank"
+              rel="noreferrer"
+              className="text-white underline underline-offset-4"
+            >
+              message me on WhatsApp
             </a>
           </p>
         </div>
