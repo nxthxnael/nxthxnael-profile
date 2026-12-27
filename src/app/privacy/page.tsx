@@ -6,7 +6,7 @@ import remarkGfm from "remark-gfm";
 import { PageHeader } from "@/components/page-header";
 
 /** Bump when content/privacy.mdx changes. */
-const lastUpdated = "2026-12-25";
+const lastUpdated = "2026-12-26";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },

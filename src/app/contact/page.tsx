@@ -1,26 +1,44 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
+import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
-import { contactEmail, socials } from "@/content/contact";
+import { contactEmail, enquiryTopics, socials } from "@/content/contact";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   title: "Contact",
-  description: "Get in touch.",
+  description:
+    "Start a website, web app or design project with Nathanael Mutua in Nairobi, or ask a question.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ topic?: string }>;
+}) {
+  const { topic } = await searchParams;
+  const known = enquiryTopics.find(({ id }) => id === topic)?.id;
+
   return (
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Let's talk."
-        description="Have a project, a question, or just want to say hi? Reach out."
+        title="Start a project."
+        description="Tell me what you need. A rough idea is enough to begin with."
       />
 
       <section className="px-6 py-16">
-        <div className="mx-auto grid max-w-3xl gap-12 sm:grid-cols-[1.4fr_1fr]">
-          <ContactForm />
+        <div className="mx-auto grid max-w-4xl gap-12 sm:grid-cols-[1.4fr_1fr]">
+          <div>
+            <ContactForm key={known} topic={known} />
+            <p className="mt-4 text-xs text-muted-foreground">
+              I only use your details to reply. See the{" "}
+              <Link href="/privacy" className="text-accent hover:underline">
+                privacy notice
+              </Link>
+              .
+            </p>
+          </div>
 
           <div className="flex flex-col gap-6">
             <div>
