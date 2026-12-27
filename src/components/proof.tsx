@@ -62,9 +62,9 @@ export function Proof() {
               Who you&apos;d be working with
             </h2>
             <p className="mt-5 text-pretty text-muted-foreground">
-              One person, from the first sketch to the live site. I graduated in
-              software engineering this year, work on SAP at NCBA Group by day,
-              and build products of my own.
+              One person, from the first sketch to the live site. I&apos;m a
+              software engineer and an SAP developer and analyst, and I build
+              products of my own.
             </p>
             <Link
               href="/about"
