@@ -175,6 +175,11 @@ test("a build paid by M-Pesa is flagged for manual Care set-up", async () => {
   assert.match(discordFields.at(-1)![0].value, /^Set up manually/);
 });
 
+test("a payment link is labelled as a payment, not a tip", async () => {
+  await deliver({ reference: "ref_payment_12345", metadata: { kind: "payment" } });
+  assert.equal(discordTitles.at(-1), "Payment received");
+});
+
 test("a plan renewal is labelled as a subscription, not a tip", async () => {
   await deliver({ reference: "ref_renewal_12345", plan: { name: "Care" }, metadata: null });
   assert.equal(discordTitles.at(-1), "Subscription renewed");
