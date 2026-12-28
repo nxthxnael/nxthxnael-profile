@@ -12,6 +12,7 @@ process.env.DISCORD_WEBHOOK_URL = DISCORD_URL;
 process.env.UPSTASH_REDIS_REST_URL = UPSTASH_URL;
 process.env.UPSTASH_REDIS_REST_TOKEN = "unit";
 process.env.PAYSTACK_PLAN_CARE = "PLN_care_unit";
+process.env.RESEND_API_KEY = "re_unit";
 
 register("./alias-hooks.mjs", import.meta.url);
 
@@ -23,6 +24,8 @@ let discordStatus = 200;
 const discordTitles: string[] = [];
 const discordFields: { name: string; value: string }[][] = [];
 const subscriptionBodies: Record<string, string>[] = [];
+let resendStatus = 200;
+const receipts: Record<string, string>[] = [];
 
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -34,6 +37,11 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     discordTitles.push(embed.title);
     discordFields.push(embed.fields);
     return new Response("{}", { status: discordStatus });
+  }
+
+  if (url === "https://api.resend.com/emails") {
+    receipts.push(JSON.parse(String(init?.body)));
+    return new Response("{}", { status: resendStatus });
   }
 
   if (url === "https://api.paystack.co/subscription") {
@@ -173,6 +181,37 @@ test("a build paid by M-Pesa is flagged for manual Care set-up", async () => {
   assert.equal(discordTitles.length, alertsBefore + 2, "booking alert plus a Care alert");
   assert.equal(discordTitles.at(-1), "Care plan");
   assert.match(discordFields.at(-1)![0].value, /^Set up manually/);
+});
+
+test("the payer gets one receipt, from billing, with what they paid", async () => {
+  const before = receipts.length;
+  const payment = {
+    reference: "ref_receipt_12345",
+    paid_at: "2026-12-28T21:30:00.000Z",
+    channel: "mobile_money",
+  };
+  await deliver(payment);
+  await deliver(payment);
+  assert.equal(receipts.length, before + 1, "a repeat delivery sends no second receipt");
+
+  const receipt = receipts.at(-1)!;
+  assert.deepEqual(receipt.to, ["buyer@example.com"]);
+  assert.match(receipt.from, /<billing@nxthxnael\.dev>/);
+  assert.match(receipt.text, /Ksh\u00a012,000/);
+  assert.match(receipt.text, /29 December 2026/, "the date is Nairobi's");
+  assert.match(receipt.text, /Paid by: Mobile money/);
+  assert.match(receipt.html, /Website Audit &amp; Fixes/);
+});
+
+test("a receipt that fails tells me, and the payment still counts", async () => {
+  mock.method(console, "error", () => {});
+  resendStatus = 500;
+  const response = await deliver({ reference: "ref_no_receipt_12345" });
+  resendStatus = 200;
+  assert.equal(response.status, 200);
+  assert.equal(discordTitles.at(-1), "Receipt not sent");
+  assert.equal(discordFields.at(-1)![0].value, "buyer@example.com");
+  mock.restoreAll();
 });
 
 test("a payment link is labelled as a payment, not a tip", async () => {

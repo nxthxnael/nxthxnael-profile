@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendDiscordNotification } from "@/lib/discord";
 import { createSubscription, isValidSignature } from "@/lib/paystack";
+import { sendReceipt } from "@/lib/receipt";
 import { currency, formatPrice, freeCareMonths } from "@/content/services";
 import {
   checkWebhookRateLimit,
@@ -14,6 +15,7 @@ type ChargeSuccessData = {
   amount: number;
   currency: string;
   paid_at?: string;
+  channel?: string;
   customer?: { email?: string; customer_code?: string };
   authorization?: { authorization_code?: string; reusable?: boolean };
   plan?: { name?: string } | null;
@@ -126,6 +128,33 @@ export async function POST(request: NextRequest) {
       });
       await forgetWebhookReference(data.reference);
       return NextResponse.json({ error: "Notification failed" }, { status: 500 });
+    }
+
+    // After the alert too, so a retried delivery can't send a second receipt.
+    if (data.customer?.email) {
+      await sendReceipt({
+        to: data.customer.email,
+        amount: data.amount,
+        currency: data.currency,
+        reference: data.reference,
+        item: packageName ?? (metadata.kind === "tip" ? "Tip" : undefined),
+        note: planName
+          ? "Your plan is active and renews every month. To change or cancel it, reply to this email."
+          : isPackage
+            ? "Thank you. I'll be in touch shortly to get started."
+            : "Thank you.",
+        channel: data.channel,
+        paidAt: data.paid_at,
+      }).catch(async (error) => {
+        console.error("Receipt was not sent", { reference: data.reference, error });
+        await sendDiscordNotification({
+          title: "Receipt not sent",
+          fields: [
+            { name: "Send one to", value: data.customer?.email ?? "unknown" },
+            { name: "Reference", value: data.reference },
+          ],
+        }).catch(() => {});
+      });
     }
 
     // Only after the alert succeeds: a retried delivery must not subscribe twice.
