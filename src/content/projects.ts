@@ -23,8 +23,8 @@ export type Project = {
   /** The product's own colors, used on its page and card. */
   look: { ground: string; ink: string; accent: string };
   overview: string[];
-  /** Short, checkable facts, shown beside the overview. */
-  highlights: string[];
+  /** Short, checkable facts, shown under the overview. */
+  highlights?: string[];
   /** The first screen is also the card image. */
   screens?: Screen[];
   /** Shown under the screens when they need explaining, such as sample data. */
@@ -95,12 +95,6 @@ export const projects: Project[] = [
     look: { ground: "#0a0a0b", ink: "#fafafa", accent: "#2dd4b4" },
     overview: [
       "A loyalty and referral platform for businesses. A shop sends one event per sale, and Grxndeur rewards the customer and everyone who referred them.",
-    ],
-    highlights: [
-      "Race-safe referral placement, handled inside the database",
-      "Refunds reverse commission as ledger entries, never as edits",
-      "Per-product commission rules, API keys, webhooks and rate limits",
-      "English and Kiswahili",
     ],
     screens: [
       {
@@ -189,12 +183,6 @@ export const projects: Project[] = [
     overview: [
       "A Windows assistant for IT support, named after the Kiswahili word for help. Press a hotkey while the problem is on screen, and it guides you to the fix or writes the ticket.",
     ],
-    highlights: [
-      "Starts from the window you are stuck on",
-      "Personal details removed before anything is shared",
-      "Only approved fixes, and only with your click",
-      "A proprietary product, so the source and details stay private",
-    ],
   },
   {
     slug: "kurahub",
@@ -208,11 +196,6 @@ export const projects: Project[] = [
     look: { ground: "#e4f1e8", ink: "#0a3320", accent: "#0c6b3d" },
     overview: [
       "An independent, non-partisan guide for Kenyan voters, in English and Kiswahili. Pick your ward and see your ballot. The candidates are fictional until real records can be verified.",
-    ],
-    highlights: [
-      "47 counties, 290 constituencies and 1,450 wards",
-      "A source label on every candidate detail",
-      "Signed ingest endpoint, API keys and rate limits in Go",
     ],
     screens: [
       {
@@ -276,11 +259,6 @@ export const projects: Project[] = [
     overview: [
       "A Chrome extension that lifts a component off a page, changes it from a plain-language prompt, and exports React, Vue or HTML.",
     ],
-    highlights: [
-      "Three variants for every prompt",
-      "Export to React, Vue or plain HTML and CSS",
-      "Searchable library saved on your own machine",
-    ],
   },
   {
     slug: "grace-life-church",
@@ -327,11 +305,6 @@ export const projects: Project[] = [
     look: { ground: "#ffc72e", ink: "#2b1c02", accent: "#7a3300" },
     overview: [
       "A point of sale first built for one snack stand. It's being rebuilt for any food business, with accounts, a menu you manage yourself and sales kept online.",
-    ],
-    highlights: [
-      "Sale, checkout, transactions and settings in one small app",
-      "Built around the customer's M-Pesa number",
-      "Next: accounts, own menus and online storage",
     ],
     screens: [
       {
