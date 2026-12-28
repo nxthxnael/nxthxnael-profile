@@ -103,7 +103,7 @@ test("a payment link charges its amount and returns to itself on cancel", async 
 
 test("a payment link with a bad amount never reaches paystack", async () => {
   const before = initialized.length;
-  for (const amount of ["", "0", "-5", "abc", "1000001"]) {
+  for (const amount of ["", "0", "-5", "abc", "12.5", "1000001"]) {
     const response = await checkout({ kind: "payment", amount });
     assert.match(response.headers.get("location")!, /error=invalid_amount/, amount);
   }

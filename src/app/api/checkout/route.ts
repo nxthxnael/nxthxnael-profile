@@ -115,13 +115,13 @@ export async function POST(request: NextRequest) {
     }
   } else if (kind === "tip" || kind === "payment") {
     const amount = Number(formData.get("amount"));
-    if (!Number.isFinite(amount) || amount < 1 || amount > 1_000_000) {
+    if (!Number.isInteger(amount) || amount < 1 || amount > 1_000_000) {
       return NextResponse.redirect(
         `${origin}/services/cancel?error=invalid_amount`,
         { status: 303 },
       );
     }
-    amountInKobo = Math.round(amount * 100);
+    amountInKobo = amount * 100;
     metadata = { kind };
     // Leaving Paystack returns to the link, so the payer can try again.
     if (kind === "payment") cancelUrl = `${origin}/pay/${amount}`;
