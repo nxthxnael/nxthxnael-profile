@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { currency, formatPrice } from "@/content/services";
 
-const description = "Pay securely by card or M-Pesa through Paystack.";
+const description = "Pay securely by card or M-Pesa.";
 
 type Props = { params: Promise<{ amount: string }> };
 
@@ -35,7 +35,7 @@ export default async function PayPage(props: Props) {
       <PageHeader
         eyebrow="Payment to Nathanael Mutua"
         title={price}
-        description="Check the amount, then enter your email to pay by card or M-Pesa through Paystack."
+        description="Check the amount, then enter your email to pay by card or M-Pesa."
       />
 
       <section className="px-6 py-16">
