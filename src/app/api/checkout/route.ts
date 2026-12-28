@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
   const formData = await request.formData();
   const kind = formData.get("kind");
   const email = String(formData.get("email") ?? "");
-  const cancelUrl = `${origin}/services/cancel`;
+  let cancelUrl = `${origin}/services/cancel`;
   const callbackUrl = `${origin}/services/success`;
 
   if (!isValidEmail(email)) {
@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
     if (pkg.offersCare && formData.get("addCare") === "on") {
       metadata.addCare = true;
     }
-  } else if (kind === "tip") {
+  } else if (kind === "tip" || kind === "payment") {
     const amount = Number(formData.get("amount"));
     if (!Number.isFinite(amount) || amount < 1 || amount > 1_000_000) {
       return NextResponse.redirect(
@@ -122,7 +122,9 @@ export async function POST(request: NextRequest) {
       );
     }
     amountInKobo = Math.round(amount * 100);
-    metadata = { kind: "tip" };
+    metadata = { kind };
+    // Leaving Paystack returns to the link, so the payer can try again.
+    if (kind === "payment") cancelUrl = `${origin}/pay/${amount}`;
   } else {
     return NextResponse.redirect(
       `${origin}/services/cancel?error=invalid_request`,

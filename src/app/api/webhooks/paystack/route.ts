@@ -95,7 +95,9 @@ export async function POST(request: NextRequest) {
           ? "New booking"
           : planName
             ? "Subscription renewed"
-            : "New tip received",
+            : metadata.kind === "payment"
+              ? "Payment received"
+              : "New tip received",
         fields: [
           ...((isPackage || planName) && packageName
             ? [{ name: "Package", value: packageName, inline: true }]

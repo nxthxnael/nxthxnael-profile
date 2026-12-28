@@ -91,3 +91,21 @@ test("a build from a page showing older terms is refused", async () => {
   assert.match(response.headers.get("location")!, /error=terms_changed/);
   assert.equal(initialized.length, before);
 });
+
+test("a payment link charges its amount and returns to itself on cancel", async () => {
+  await checkout({ kind: "payment", amount: "5000" });
+  const sent = initialized.at(-1)!;
+  const metadata = sent.metadata as Record<string, unknown>;
+  assert.equal(sent.amount, 500_000);
+  assert.equal(metadata.kind, "payment");
+  assert.equal(metadata.cancel_action, "http://localhost/pay/5000");
+});
+
+test("a payment link with a bad amount never reaches paystack", async () => {
+  const before = initialized.length;
+  for (const amount of ["", "0", "-5", "abc", "1000001"]) {
+    const response = await checkout({ kind: "payment", amount });
+    assert.match(response.headers.get("location")!, /error=invalid_amount/, amount);
+  }
+  assert.equal(initialized.length, before);
+});
