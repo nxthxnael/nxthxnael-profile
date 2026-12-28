@@ -1,8 +1,8 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { contactEmail, enquiryTopics } from "@/content/contact";
+import { sendEmail } from "@/lib/email";
 import { checkContactRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export type ContactState = {
@@ -63,26 +63,17 @@ export async function sendMessage(
   }
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      signal: AbortSignal.timeout(10_000),
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-        // A retry after a lost reply must not email me the same message twice.
-        "Idempotency-Key": createHash("sha256")
-          .update(JSON.stringify(values))
-          .digest("hex"),
-      },
-      body: JSON.stringify({
+    await sendEmail(
+      {
         from: "nxthxnael.dev <website@nxthxnael.dev>",
-        to: [contactEmail],
+        to: contactEmail,
         reply_to: values.email,
         subject: `${topic.label}: ${values.name}`,
         text: `${values.message}\n\n${values.name}\n${values.email}`,
-      }),
-    });
-    if (!response.ok) throw new Error(`Resend returned ${response.status}`);
+      },
+      // A retry after a lost reply must not email me the same message twice.
+      JSON.stringify(values),
+    );
   } catch (error) {
     // No name, email or message here: keep visitors' details out of the logs.
     console.error("Contact form message was not sent", error);
