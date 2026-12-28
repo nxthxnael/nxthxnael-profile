@@ -10,6 +10,7 @@ export type Screen = {
 export type Project = {
   slug: string;
   title: string;
+  /** A slogan for anything still being built; a sentence or two for the rest. */
   summary: string;
   tags: string[];
   featured?: boolean;
@@ -85,8 +86,7 @@ export const projects: Project[] = [
   {
     slug: "grxndeur",
     title: "Grxndeur",
-    summary:
-      "A loyalty and referral platform businesses plug in with one webhook. Purchases earn points, and commission travels up to 11 levels.",
+    summary: "Turn every customer into a referral engine.",
     tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "D3"],
     featured: true,
     year: "2026",
@@ -94,8 +94,7 @@ export const projects: Project[] = [
     status: "In development",
     look: { ground: "#0a0a0b", ink: "#fafafa", accent: "#2dd4b4" },
     overview: [
-      "A shop sends Grxndeur one event per sale. The platform works out who referred whom, credits every level above the buyer, and writes it all to a ledger that finance can check. Members spend their points on discounts, merchandise, airtime or M-Pesa cash.",
-      "The hard part is money and timing. Two people can join under the same referrer in the same second, and a refund has to take back exactly what a sale paid out. I put that logic in PostgreSQL functions, so placement is safe under load and every reversal is its own ledger entry.",
+      "A loyalty and referral platform for businesses. A shop sends one event per sale, and Grxndeur rewards the customer and everyone who referred them.",
     ],
     highlights: [
       "Race-safe referral placement, handled inside the database",
@@ -115,7 +114,6 @@ export const projects: Project[] = [
         alt: "Grxndeur page explaining how commission falls from level to level",
       },
     ],
-    liveUrl: "https://grandeur-dlrs.vercel.app",
   },
   {
     slug: "bizsawa-finai",
@@ -182,16 +180,14 @@ export const projects: Project[] = [
     slug: "saidia",
     title: "Saidia",
     product: true,
-    summary:
-      "A Windows desktop assistant for IT support. It sees the problem on screen, guides the fix, and writes the ticket if you still need one.",
+    summary: "IT help that starts from your screen.",
     tags: ["Tauri", "Rust", "Go", "TypeScript", "PostgreSQL"],
     year: "2026",
     role: "Founder and developer",
     status: "In development, private",
     look: { ground: "#f3cdb4", ink: "#4a1329", accent: "#8c2a47" },
     overview: [
-      "Most support tickets start with someone describing a screen from memory. Saidia, Kiswahili for help, starts from the screen itself. You press a hotkey while the problem is in front of you, check what it found, and follow the steps.",
-      "It is designed to remove personal details before anything is used or shared, and it only applies fixes that were approved in advance. When a person has to step in, they get a complete ticket instead of a guess.",
+      "A Windows assistant for IT support, named after the Kiswahili word for help. Press a hotkey while the problem is on screen, and it guides you to the fix or writes the ticket.",
     ],
     highlights: [
       "Starts from the window you are stuck on",
@@ -204,16 +200,14 @@ export const projects: Project[] = [
     slug: "kurahub",
     title: "KuraHub",
     product: true,
-    summary:
-      "An independent, non-partisan guide for Kenyan voters. Pick your ward and see who is on your ballot, in English or Kiswahili.",
+    summary: "Know who is on your ballot.",
     tags: ["React", "TypeScript", "Go", "Fiber", "PostgreSQL", "Python"],
     year: "2026",
     role: "Founder and developer",
     status: "Prototype",
     look: { ground: "#e4f1e8", ink: "#0a3320", accent: "#0c6b3d" },
     overview: [
-      "A Kenyan ballot depends on where you vote, and the details sit in gazette notices and PDFs. KuraHub starts from the ward: choose county, constituency and ward, and everything on the page is about that one place.",
-      "I built the web app, a Go API that serves the places and candidate records, and the seed data for every ward in the country. Each candidate detail carries a label saying where it came from. The candidates are fictional until real records can be verified.",
+      "An independent, non-partisan guide for Kenyan voters, in English and Kiswahili. Pick your ward and see your ballot. The candidates are fictional until real records can be verified.",
     ],
     highlights: [
       "47 counties, 290 constituencies and 1,450 wards",
@@ -273,16 +267,14 @@ export const projects: Project[] = [
     slug: "component-remix-engine",
     title: "Component Remix Engine",
     product: true,
-    summary:
-      "A Chrome extension that lifts a component off any page, remixes it from a plain-language prompt, and exports React, Vue or HTML.",
+    summary: "Copy any component. Make it yours.",
     tags: ["Chrome Extensions", "JavaScript", "Node.js", "LLM APIs"],
     year: "2026",
     role: "Developer, final year project",
     status: "Working prototype",
     look: { ground: "#0b0a12", ink: "#f4f3fa", accent: "#1fe59a" },
     overview: [
-      "You see a card you like, and rebuilding it means an hour in the inspector. With this extension you hover, click, and the component is yours with its styles. Then you say what should change and pick from three versions.",
-      "The AI key never touches the browser. The extension talks to a small Node server on your machine, which calls the model and returns plain HTML and CSS. Everything from the page is sanitized first, and the code for React or Vue is generated in a separate step.",
+      "A Chrome extension that lifts a component off a page, changes it from a plain-language prompt, and exports React, Vue or HTML.",
     ],
     highlights: [
       "Three variants for every prompt",
@@ -327,16 +319,14 @@ export const projects: Project[] = [
     slug: "food-pos",
     title: "Food POS",
     product: true,
-    summary:
-      "A point of sale for a snack stand: pick the item, take the M-Pesa number, close the sale. Now being rebuilt as a paid web product.",
+    summary: "Quick sales for small food stands.",
     tags: ["React", "TypeScript", "Vite", "Radix UI"],
     year: "2026",
     role: "Designer and developer",
     status: "Being rebuilt",
     look: { ground: "#ffc72e", ink: "#2b1c02", accent: "#7a3300" },
     overview: [
-      "The first version was made for one stand with a short menu. The seller picks a roll, sets the quantity and enters the customer's M-Pesa number, and the total is always on screen.",
-      "It runs in the browser and keeps its data there, which is enough for one till. The next version is for any food business: accounts, a menu you manage yourself, and sales kept safely on a server.",
+      "A point of sale first built for one snack stand. It's being rebuilt for any food business, with accounts, a menu you manage yourself and sales kept online.",
     ],
     highlights: [
       "Sale, checkout, transactions and settings in one small app",
