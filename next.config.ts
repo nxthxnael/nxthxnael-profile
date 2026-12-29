@@ -63,6 +63,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Paystack asks for this type when it verifies the domain for Apple Pay.
+        source: "/.well-known/apple-developer-merchantid-domain-association",
+        headers: [{ key: "Content-Type", value: "application/text" }],
+      },
     ];
   },
 };
