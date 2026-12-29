@@ -20,3 +20,11 @@ test("the next-project links visit every project once and come back", () => {
   } while (project !== projects[0]);
   assert.equal(visited.size, projects.length);
 });
+
+test("projects still being built don't link out", () => {
+  for (const project of projects) {
+    if (!/development|prototype|rebuilt/i.test(project.status)) continue;
+    assert.equal(project.liveUrl, undefined, project.slug);
+    assert.equal(project.repoUrl, undefined, project.slug);
+  }
+});

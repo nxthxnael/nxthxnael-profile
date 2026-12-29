@@ -136,11 +136,13 @@ export default async function ProjectPage({
                 {paragraph}
               </p>
             ))}
-            <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 text-muted-foreground marker:text-accent">
-              {project.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
+            {project.highlights ? (
+              <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 text-muted-foreground marker:text-accent">
+                {project.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
           <div className="text-sm">
