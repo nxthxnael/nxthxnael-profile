@@ -46,7 +46,8 @@ export default async function ClientAreaPage({
   if (!project?.clientArea) notFound();
 
   return (
-    <section className="relative flex min-h-[calc(100dvh-4rem)] items-start justify-center overflow-hidden bg-grid bg-glow px-4 py-16 sm:items-center sm:px-6 sm:py-24">
+    // Masked so heatmap recordings never hold a client's files or details.
+    <section data-clarity-mask="true" className="relative flex min-h-[calc(100dvh-4rem)] items-start justify-center overflow-hidden bg-grid bg-glow px-4 py-16 sm:items-center sm:px-6 sm:py-24">
       <div className="flex w-full max-w-md flex-col gap-6 motion-safe:animate-fade-up">
         <Link
           href={`/work/${slug}`}
