@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/site";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase";
 
 /**
- * Opens a client file. The download link is signed here, at click time, so a
+ * Opens a client file or link. A file's download link is signed here, at click time, so a
  * page left open for a while never hands out an expired link.
  */
 export async function GET(
@@ -38,10 +38,9 @@ export async function GET(
   // Row level security returns the row only to a member with a fresh session.
   const { data: file, error: fileError } = await supabase
     .from("project_resources")
-    .select("storage_path")
+    .select("kind, url, storage_path")
     .eq("id", id)
     .eq("project_slug", slug)
-    .eq("kind", "file")
     .maybeSingle();
   if (fileError) {
     // An id that isn't a uuid is the visitor's typo, not an outage.
@@ -49,6 +48,7 @@ export async function GET(
     console.error("Client file lookup failed", { slug, id, error: fileError });
     return back("unavailable");
   }
+  if (file?.kind === "link" && file.url) return NextResponse.redirect(file.url, 303);
   if (!file?.storage_path) return back("file_unavailable");
 
   const { data: signed, error: signError } = await supabase.storage

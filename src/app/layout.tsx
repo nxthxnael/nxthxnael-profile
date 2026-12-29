@@ -4,6 +4,7 @@ import { SerwistProvider } from "@serwist/turbopack/react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { Clarity } from "@/components/clarity";
 import { SITE_ORIGIN } from "@/lib/site";
 import "./globals.css";
 
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </ThemeProvider>
         </SerwistProvider>
+        <Clarity />
       </body>
     </html>
   );

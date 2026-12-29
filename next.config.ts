@@ -3,11 +3,11 @@ import { withSerwist } from "@serwist/turbopack";
 
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline';
+  script-src 'self' 'unsafe-inline' https://*.clarity.ms;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' data:;
+  img-src 'self' data: https://*.clarity.ms;
   font-src 'self';
-  connect-src 'self';
+  connect-src 'self' https://*.clarity.ms;
   object-src 'none';
   base-uri 'self';
   form-action 'self' https://checkout.paystack.com;
