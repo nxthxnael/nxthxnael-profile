@@ -20,7 +20,7 @@ const messages: Record<string, string> = {
   unavailable: "Sign-in is unavailable right now. Try again shortly.",
   link_expired: "That link expired or was already used. Request a new one.",
   sign_out_failed: "Signing out didn't finish. Try again in a moment.",
-  file_unavailable: "That file couldn't be opened. Refresh and try again.",
+  file_unavailable: "That couldn't be opened. Refresh and try again.",
 };
 
 const focusRing =
@@ -30,7 +30,6 @@ type Resource = {
   id: string;
   label: string;
   kind: "link" | "file";
-  url: string; // links always have one (a database check); files use the file route
 };
 
 export default async function ClientAreaPage({
@@ -186,7 +185,7 @@ async function ClientArea({
   // Row level security returns only the resources this user may see.
   const { data, error: loadError } = await supabase
     .from("project_resources")
-    .select("id, label, kind, url")
+    .select("id, label, kind")
     .eq("project_slug", slug)
     .order("sort")
     .order("created_at")
@@ -195,12 +194,7 @@ async function ClientArea({
     console.error("Client resources failed to load", { slug, error: loadError });
     return <Notice tone="alert">{messages.unavailable}</Notice>;
   }
-  // Files are signed when clicked (files/[id]/route.ts), so links never go stale.
-  const resources = ((data ?? []) as Resource[]).map((resource) => ({
-    ...resource,
-    href:
-      resource.kind === "link" ? resource.url : `/work/${slug}/client/files/${resource.id}`,
-  }));
+  const resources = (data ?? []) as Resource[];
 
   return (
     <div className="flex flex-col gap-5">
@@ -237,7 +231,9 @@ async function ClientArea({
           {resources.map((resource) => (
             <li key={resource.id}>
               <a
-                href={resource.href}
+                // Opened by files/[id]/route.ts: files are signed when clicked, and a link's
+                // real address stays off the page, since Clarity records clicked addresses.
+                href={`/work/${slug}/client/files/${resource.id}`}
                 // Files download in place; a new tab would be left empty behind them.
                 {...(resource.kind === "link" && { target: "_blank", rel: "noreferrer" })}
                 className={`group flex min-h-14 items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted focus-visible:bg-muted ${focusRing} focus-visible:ring-inset`}

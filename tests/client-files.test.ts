@@ -8,7 +8,7 @@ process.env.SITE_URL = "https://nxthxnael.dev";
 // What the fake Supabase answers: the visitor, the row RLS lets through, the signing.
 let user: unknown = { id: "u1" };
 let userError: unknown = null;
-let row: unknown = { storage_path: "client-proj/handover.pdf" };
+let row: unknown = { kind: "file", storage_path: "client-proj/handover.pdf" };
 let rowError: unknown = null;
 let signing: { data: unknown; error: unknown } | null = null;
 const queried: string[] = [];
@@ -60,7 +60,7 @@ const open = (slug = "client-proj", id = "r1", headers: Record<string, string> =
 beforeEach(() => {
   user = { id: "u1" };
   userError = null;
-  row = { storage_path: "client-proj/handover.pdf" };
+  row = { kind: "file", storage_path: "client-proj/handover.pdf" };
   rowError = null;
   signing = null;
   queried.length = 0;
@@ -77,9 +77,16 @@ test("a member's click signs a short-lived link and redirects to it", async () =
   assert.deepEqual(queried, [
     "project_resources.id=r1",
     "project_resources.project_slug=client-proj",
-    "project_resources.kind=file",
   ]);
   assert.deepEqual(signed, [{ path: "client-proj/handover.pdf", expiresIn: 60 }]);
+});
+
+test("a member's click on a link redirects to it without signing anything", async () => {
+  row = { kind: "link", url: "https://example.com/private-board", storage_path: null };
+  const response = await open();
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get("location"), "https://example.com/private-board");
+  assert.equal(signed.length, 0);
 });
 
 test("a file the member can't see goes back to the client area with an error", async () => {
