@@ -17,12 +17,15 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/svg+xml",
         purpose: "any",
       },
-      {
-        src: "/apple-icon.png",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "maskable",
-      },
+      // PNGs for devices that don't take an SVG, and for Android's own icon shapes.
+      ...(["any", "maskable"] as const).flatMap((purpose) =>
+        [192, 512].map((size) => ({
+          src: `/icon-${size}.png`,
+          sizes: `${size}x${size}`,
+          type: "image/png",
+          purpose,
+        })),
+      ),
     ],
   };
 }

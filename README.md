@@ -27,7 +27,7 @@ The service worker is defined in [`src/app/sw.ts`](src/app/sw.ts) and served at 
 - Service workers only run against a production build — run `npm run build && npm run start` (not `npm run dev`) to test install/offline behavior.
 - The web app manifest is generated from [`src/app/manifest.ts`](src/app/manifest.ts) and served at `/manifest.webmanifest`.
 - Offline fallback page: [`src/app/offline/page.tsx`](src/app/offline/page.tsx).
-- The icon is the “n” of the wordmark, in `src/app`: `icon.svg` and `favicon.ico` for tabs, and `apple-icon.png` (full square) for home screens.
+- The icon is the “nx” monogram from the brand canvas. In `src/app`: `icon.svg` and `favicon.ico` for tabs, and `apple-icon.png` (full square) for iPhone home screens. In `public`: `icon-192.png` and `icon-512.png` for Android and installed apps.
 
 ## Content
 
