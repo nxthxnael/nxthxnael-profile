@@ -61,7 +61,7 @@ export default async function PayPage(props: Props) {
               className="min-h-11 rounded-lg border border-border bg-card px-3 py-2 text-base text-card-foreground outline-none focus:border-accent"
             />
             <p id="pay-email-hint" className="text-xs text-muted-foreground">
-              Paystack sends your receipt here. See the{" "}
+              Your receipt goes to this address. See the{" "}
               <Link href="/privacy" className="text-accent hover:underline">
                 privacy notice
               </Link>
