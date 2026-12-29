@@ -28,3 +28,8 @@ test("Clarity may load and send its data", async () => {
     assert.ok((await directive(name)).includes("https://*.clarity.ms"), name);
   }
 });
+
+// Clarity's image pixel (c.clarity.ms/c.gif) syncs IDs with Bing, and the privacy notice rules that out.
+test("Clarity's tracking pixel stays blocked", async () => {
+  assert.deepEqual(await directive("img-src"), ["img-src", "'self'", "data:"]);
+});
