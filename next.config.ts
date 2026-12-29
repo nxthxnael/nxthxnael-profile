@@ -5,7 +5,7 @@ const cspHeader = `
   default-src 'self';
   script-src 'self' 'unsafe-inline' https://*.clarity.ms;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' data: https://*.clarity.ms;
+  img-src 'self' data:;
   font-src 'self';
   connect-src 'self' https://*.clarity.ms;
   object-src 'none';
